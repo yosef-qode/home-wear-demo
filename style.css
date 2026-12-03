@@ -9,11 +9,11 @@ button{font:inherit;cursor:pointer}
 header.top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .bar{display:flex;align-items:center;justify-content:space-between;height:66px}
 .logo{font-family:"Aref Ruqaa",serif;font-size:30px;color:var(--rd)}
-nav.links{display:flex;gap:26px;font-size:16px}
+nav.links{display:flex;gap:26px;font-size:16px;white-space:nowrap}
 nav.links a{color:var(--muted)}
 nav.links a:hover,nav.links a:focus-visible,nav.links a:active{color:var(--cocoa)}
-.cart-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--cocoa)}
-.cart-btn b{background:var(--rd);color:#fff;border-radius:999px;padding:0 8px;margin-right:6px;font-size:14px}
+.cart-btn{display:inline-flex;align-items:center;gap:8px;line-height:1;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--cocoa);white-space:nowrap}
+.cart-btn b{display:inline-grid;place-items:center;min-width:22px;height:22px;background:var(--rd);color:#fff;border-radius:999px;padding:0 6px;font-size:13px;font-weight:700;line-height:1}
 .hero{background:linear-gradient(135deg,var(--sand),var(--blush));padding:72px 0}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero small{color:var(--rd);font-size:15px}
@@ -78,9 +78,10 @@ td button{border:0;background:none;color:var(--rd)}
   .hero h1{font-size:38px}
   .perks,.cats,.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}
   .notice{font-size:13px;line-height:1.7}
-  .bar{flex-wrap:wrap;height:auto;min-height:58px;padding:8px 20px;gap:4px 12px}
-  .logo{font-size:26px}
-  nav.links{order:3;width:100%;justify-content:center;gap:18px;font-size:14px;padding-top:8px;border-top:1px solid var(--line)}
+  .bar{flex-wrap:wrap;height:auto;min-height:52px;padding:8px 20px 0;gap:0 12px}
+  .logo{font-size:26px;line-height:1.4}
+  .cart-btn{padding:6px 14px;font-size:15px}
+  nav.links{order:3;width:100%;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0 8px;margin-top:6px;border-top:1px solid var(--line)}
 }
 
 .drawer label{display:block;font-size:14px;color:var(--muted);margin-top:8px}
