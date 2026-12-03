@@ -103,7 +103,8 @@ td button{border:0;background:none;color:var(--rd)}
 .side button,.side a{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:right;background:none;border:0;border-radius:var(--rs);padding:9px 12px;color:var(--cocoa);font-size:16px}
 .side button:hover,.side a:hover,.side button:focus-visible,.side a:focus-visible,.side button:active,.side a:active{background:var(--sand)}
 .side button[aria-current=page]{background:var(--rd);color:#fff}
-.side .bdg{background:var(--rd);color:#fff;border-radius:var(--pill);font-size:12px;padding:0 7px}
+.side .bdg{display:inline-grid;place-items:center;min-width:22px;height:22px;box-sizing:border-box;background:var(--rd);color:#fff;border-radius:var(--pill);font-size:12px;font-weight:700;line-height:1;padding:3px 6px 0;text-align:center}
+.side button[aria-current=page] .bdg{background:#fff;color:var(--rd)}
 .side hr{border:0;border-top:1px solid var(--line);margin:8px 0}
 .main{padding:28px;max-width:980px}
 .main h1{font-family:var(--hf);font-size:32px;color:var(--cocoa)}
