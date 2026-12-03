@@ -58,8 +58,16 @@ function draw(){
    NAV.map(([k,l])=>`<button data-go="${k}"${k===cur?' aria-current="page"':""}>${l}${badge[k]?`<span class="bdg">${badge[k].toLocaleString("ar-EG")}</span>`:""}</button>`).join("")+
    `<hr><a href="index.html">عرض المتجر</a><a href="index.html">خروج</a>`;
   document.getElementById("main").innerHTML=V[cur]();
+  document.querySelectorAll("#main table").forEach(t=>{const hs=[...t.querySelectorAll("th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{if(hs[i])c.dataset.l=hs[i]}))});
+  const ct=NAV.find(n=>n[0]===cur);document.getElementById("curTitle").textContent=ct?ct[1]:"";
+  closeSide();
   applyTheme(localStorage.getItem("hw_theme")||"peach");
 }
+function closeSide(){document.body.classList.remove("sopen");document.getElementById("sbk").hidden=true;document.getElementById("menuBtn").setAttribute("aria-expanded","false")}
+function openSide(){document.body.classList.add("sopen");document.getElementById("sbk").hidden=false;document.getElementById("menuBtn").setAttribute("aria-expanded","true");const f=document.querySelector("#side button");f&&f.focus()}
+document.getElementById("menuBtn").onclick=()=>document.body.classList.contains("sopen")?closeSide():openSide();
+document.getElementById("sbk").onclick=closeSide;
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSide()});
 const upd=(k,id,f)=>{save(k,load(k).map(x=>x.id==id?f(x):x));draw()};
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
