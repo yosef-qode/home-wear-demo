@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفا | ملابس بيتي حريمي</title>
+<meta name="description" content="بيجامات وقمصان نوم وهوم وير ناعمة ودافية. نموذج مبدئي.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="notice">نموذج مبدئي للتصميم: الاسم والمنتجات والأسعار مؤقتة</div>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="#">دفا</a>
+  <nav class="links"><a href="#cats">التصنيفات</a><a href="#shop">المنتجات</a><a href="#how">طريقة الطلب</a><a href="admin.html">لوحة التحكم</a></nav>
+  <button class="cart-btn" id="openCart">السلة<b id="cartCount">0</b></button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <small>ملابس بيتي حريمي</small>
+    <h1>دفا البيت<br>يبدأ من هدومك</h1>
+    <p>بيجامات وقمصان نوم وأرواب بخامات ناعمة، مصممة عشان تحسّي بالراحة والدفا كل يوم.</p>
+    <a class="btn" href="#shop">تسوّقي دلوقتي</a><a class="btn ghost" href="#how">طريقة الطلب</a>
+  </div>
+  <div class="hero-art">مكان صورة الكولكشن</div>
+</div></div>
+
+<section><div class="wrap perks">
+  <div class="perk"><h3>خامات ناعمة</h3><p>قطن وستان لطيف على الجلد</p></div>
+  <div class="perk"><h3>مقاسات متنوعة</h3><p>من S لحد XXL</p></div>
+  <div class="perk"><h3>توصيل لكل مصر</h3><p>لكل المحافظات</p></div>
+  <div class="perk"><h3>اطلبي بسهولة</h3><p>الطلب يوصلنا على واتساب</p></div>
+</div></section>
+
+<section id="cats" style="padding-top:0"><div class="wrap">
+  <div class="title"><h2>تسوّقي حسب التصنيف</h2></div>
+  <div class="cats"><a class="cat" href="#shop">بيجامات</a><a class="cat" href="#shop">قمصان نوم</a><a class="cat" href="#shop">أرواب</a><a class="cat" href="#shop">هوم وير</a></div>
+</div></section>
+
+<section id="shop" style="padding-top:0"><div class="wrap">
+  <div class="title"><h2>المنتجات</h2><p>منتجات تجريبية لحد ما الكولكشن الجديد يوصل</p></div>
+  <div class="grid" id="products"></div>
+</div></section>
+
+<section id="how" style="background:var(--sand)"><div class="wrap">
+  <div class="title"><h2>طريقة الطلب</h2></div>
+  <div class="steps">
+    <div class="step"><h3>اختاري</h3><p>ضيفي اللي عجبك للسلة.</p></div>
+    <div class="step"><h3>اكتبي بياناتك</h3><p>الاسم والعنوان، والطلب يتجهز لك جاهز للإرسال.</p></div>
+    <div class="step"><h3>ابعتيه على واتساب</h3><p>نأكد معاكي ونوصّلك لحد باب البيت.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">دفا · ملابس بيتي حريمي · نموذج مبدئي<br><a href="admin.html">لوحة التحكم (تجريبية)</a></div></footer>
+
+<aside class="drawer" id="drawer">
+  <button class="close" id="closeCart">إغلاق ✕</button>
+  <h3>سلتك</h3>
+  <ul id="cartList"></ul>
+  <div class="total"><span>الإجمالي</span><span id="cartTotal"></span></div>
+  <input id="cName" placeholder="الاسم"><input id="cAddr" placeholder="العنوان بالتفصيل">
+  <button class="btn" id="sendOrder" style="margin-top:12px">ابعتي الطلب على واتساب</button>
+</aside>
+<script src="app.js"></script>
+</body></html>
