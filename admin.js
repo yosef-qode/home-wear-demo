@@ -58,7 +58,7 @@ function draw(){
    NAV.map(([k,l])=>`<button data-go="${k}"${k===cur?' aria-current="page"':""}>${l}${badge[k]?`<span class="bdg">${badge[k].toLocaleString("ar-EG")}</span>`:""}</button>`).join("")+
    `<hr><a href="index.html">عرض المتجر</a><a href="index.html">خروج</a>`;
   document.getElementById("main").innerHTML=V[cur]();
-  applyTheme(localStorage.getItem("hw_theme")||"rose");
+  applyTheme(localStorage.getItem("hw_theme")||"peach");
 }
 const upd=(k,id,f)=>{save(k,load(k).map(x=>x.id==id?f(x):x));draw()};
 document.addEventListener("click",e=>{
