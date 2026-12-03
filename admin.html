@@ -5,32 +5,13 @@
 <title>لوحة التحكم | دفا</title>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="themes.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="logo" href="index.html">دفا</a><a href="index.html" class="cart-btn">رجوع للموقع</a></div></header>
-<section><div class="wrap" style="max-width:760px">
-  <div class="title"><h2>لوحة التحكم</h2></div>
-  <div class="tip">نموذج للشكل بس: اللي بتضيفيه بيتحفظ في المتصفح ده فقط. في النسخة الحقيقية هتكون لوحة بحساب ودخول والمنتجات محفوظة على السيرفر.</div>
-  <div class="panel">
-    <h3>إضافة منتج</h3>
-    <form id="addForm">
-      <label>اسم المنتج<input name="name" required></label>
-      <div class="row2">
-        <label>التصنيف<select name="cat" id="pCat"></select></label>
-        <label>السعر (ج.م)<input name="price" type="number" min="0" required></label>
-      </div>
-      <div class="row2">
-        <label>المقاسات<input name="size" placeholder="S-XL"></label>
-        <label>رابط الصورة (اختياري)<input name="img" type="url"></label>
-      </div>
-      <button class="btn" style="margin-top:16px">إضافة</button>
-    </form>
-  </div>
-  <div class="panel">
-    <h3>المنتجات الحالية</h3>
-    <table><thead><tr><th>الاسم</th><th>التصنيف</th><th>السعر</th><th></th></tr></thead><tbody id="rows"></tbody></table>
-    <button class="btn ghost" id="reset" style="margin:16px 0 0">رجوع للمنتجات التجريبية</button>
-  </div>
-</div></section>
+<div class="adm">
+  <nav class="side" id="side" aria-label="أقسام لوحة التحكم"></nav>
+  <main class="main" id="main"></main>
+</div>
 <script src="app.js"></script>
+<script src="admin.js"></script>
 </body></html>
