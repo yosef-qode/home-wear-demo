@@ -40,24 +40,25 @@ const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?st
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const products=()=>load("hw_products");
 const cart=()=>JSON.parse(localStorage.getItem("hw_cart")||"[]");
-const egp=n=>Number(n).toLocaleString("ar-EG")+" ج.م";
+const egp=n=>LANG==="ar"?Number(n).toLocaleString("ar-EG")+" ج.م":"EGP "+Number(n).toLocaleString("en-US");
+const IMG={1:"img/p1.jpg",2:"img/p2.jpg",3:"img/p3.jpg",4:"img/p4.jpg",5:"img/p5.jpg",6:"img/p6.jpg",7:"img/p7.jpg",8:"img/p8.jpg"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const ICON={heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>'};
+const ICON={heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',bag:'<svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h2.8l2.5 11.5h10.4l2-8.2H6.1"/></svg>'};
 const SALE={2:20,5:15,7:25};
 const wish=()=>JSON.parse(localStorage.getItem("hw_wish")||"[]");
 const setWish=w=>localStorage.setItem("hw_wish",JSON.stringify(w));
 function cardHTML(p,i){
   const out=p.stock===0,w=wish().includes(p.id),pct=SALE[p.id];
-  return `<article class="card rv" style="--d:${(i%4)*.07}s"><div class="ph"><div class="pic">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover">`:"صورة المنتج"}</div>
-  ${pct&&!out?`<span class="badge-off">خصم ${pct}%</span>`:(p.stock>0&&p.stock<=3?`<span class="badge-low">باقي ${p.stock}</span>`:"")}
-  <button class="heart" data-wish="${p.id}" aria-pressed="${w}" aria-label="أضيفي للمفضلة">${ICON.heart}</button>
-  ${out?`<div class="ribbon">غير متاح</div>`:`<button class="quick" data-add="${p.id}" aria-label="أضيفي للسلة">${ICON.plus}</button>`}</div>
-  <div class="info"><div class="cat-name">${esc(p.cat)} · ${esc(p.size||"")}</div><h3>${esc(p.name)}</h3>
-  <div class="price">${egp(p.price)}${pct?`<span class="old">${egp(Math.round(p.price/(1-pct/100)))}</span>`:""}</div>${out?`<button disabled>غير متاح</button>`:`<button data-add="${p.id}">أضيفي للسلة</button>`}</div></article>`;
+  return `<article class="card rv" style="--d:${(i%4)*.07}s"><div class="ph"><div class="pic">${(p.img||IMG[p.id])?`<img src="${esc(p.img||IMG[p.id])}" alt="${esc(prodName(p))}" loading="lazy" decoding="async">`:""}</div>
+  ${pct&&!out?`<span class="badge-off">${t("off",pct)}</span>`:(p.stock>0&&p.stock<=3?`<span class="badge-low">${t("left",p.stock)}</span>`:"")}
+  <button class="heart" data-wish="${p.id}" aria-pressed="${w}" aria-label="${t("addFav")}">${ICON.heart}</button>
+  ${out?`<div class="ribbon">${t("na")}</div>`:`<button class="quick" data-add="${p.id}" aria-label="${t("addCart")}">${ICON.plus}</button>`}</div>
+  <div class="info"><div class="cat-name">${esc(catName(p.cat))} · ${esc(p.size||"")}</div><h3>${esc(prodName(p))}</h3>
+  <div class="price">${egp(p.price)}${pct?`<span class="old">${egp(Math.round(p.price/(1-pct/100)))}</span>`:""}</div>${out?`<button disabled>${t("na")}</button>`:`<button data-add="${p.id}">${t("addCart")}</button>`}</div></article>`;
 }
 function rowHTML(id,title,list){
-  return `<div class="rowhead rv"><h3>${esc(title)}</h3><button class="vall" data-all="${id}">عرض الكل</button></div><div class="rail" id="rail-${id}">${list.map(cardHTML).join("")}</div><div class="dots" id="dots-${id}"></div>`;
+  return `<div class="rowhead rv"><h3>${esc(title)}</h3><button class="vall" data-all="${id}">${t("all")}</button></div><div class="rail" id="rail-${id}">${list.map(cardHTML).join("")}</div><div class="dots" id="dots-${id}"></div>`;
 }
 function setupRail(id){
   const r=document.getElementById("rail-"+id),d=document.getElementById("dots-"+id);if(!r||!d)return;
@@ -83,25 +84,25 @@ function renderStore(){
   const st=load("hw_settings");
   document.querySelectorAll("[data-store]").forEach(e=>e.textContent=st.store);
   const cats=document.getElementById("catList");
-  if(cats)cats.innerHTML=load("hw_cats").map(c=>`<a class="cat" href="#shop">${esc(c)}</a>`).join("");
+  if(cats)cats.innerHTML=load("hw_cats").map(c=>`<a class="cat" href="#shop">${esc(catName(c))}</a>`).join("");
   const el=document.getElementById("rows"); if(!el)return;
   const all=products();
-  const groups=[["best","الأكثر مبيعاً",all],...load("hw_cats").map((c,i)=>["c"+i,c,all.filter(p=>p.cat===c)]).filter(g=>g[2].length)];
+  const groups=[["best",t("best"),all],...load("hw_cats").map((c,i)=>["c"+i,catName(c),all.filter(p=>p.cat===c)]).filter(g=>g[2].length)];
   el.innerHTML=groups.map(g=>rowHTML(g[0],g[1],g[2])).join("");
   groups.forEach(g=>setupRail(g[0]));reveal();
 }
 function renderWish(){
   const ids=wish(),all=products(),items=ids.map(id=>all.find(p=>p.id===id)).filter(Boolean);
   const l=document.getElementById("wishList");if(!l)return;
-  l.innerHTML=items.length?items.map(p=>`<li><span>${esc(p.name)}<br><small>${egp(p.price)}</small></span><span>${p.stock===0?"":`<button data-add="${p.id}">للسلة</button> `}<button data-wish="${p.id}">حذف</button></span></li>`).join(""):`<li class="emp" style="display:block;border:0"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z"/></svg>لسه ما حفظتيش حاجة. دوسي على القلب في أي منتج.</li>`;
-  document.getElementById("wishCap").textContent=items.length+" منتج محفوظ";
+  l.innerHTML=items.length?items.map(p=>`<li><span>${esc(prodName(p))}<br><small>${egp(p.price)}</small></span><span>${p.stock===0?"":`<button data-add="${p.id}">${t("toCart")}</button> `}<button data-wish="${p.id}">${t("del")}</button></span></li>`).join(""):`<li class="emp" style="display:block;border:0"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z"/></svg>${t("wishEmpty")}</li>`;
+  document.getElementById("wishCap").textContent=t("saved",items.length);
   bump("wishCount",items.length);bump("wishCount2",items.length);
   document.querySelectorAll("[data-wish]").forEach(b=>{if(b.classList.contains("heart"))b.setAttribute("aria-pressed",ids.includes(+b.dataset.wish))});
 }
 function bump(id,n){const e=document.getElementById(id);if(!e)return;const ch=e.textContent!=String(n);e.textContent=n;e.hidden=!n;if(ch){e.classList.add("bump");setTimeout(()=>e.classList.remove("bump"),220)}}
 function renderCart(){
   const c=cart(), list=document.getElementById("cartList"); if(!list)return;
-  list.innerHTML=c.length?c.map((i,n)=>`<li><span>${esc(i.name)}</span><span>${egp(i.price)} <button data-rm="${n}">حذف</button></span></li>`).join(""):`<li class="emp" style="display:block;border:0"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>السلة فاضية</li>`;
+  list.innerHTML=c.length?c.map((i,n)=>`<li><span>${esc(prodName(i))}</span><span>${egp(i.price)} <button data-rm="${n}">${t("del")}</button></span></li>`).join(""):`<li class="emp" style="display:block;border:0"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h2.8l2.5 11.5h10.4l2-8.2H6.1"/></svg>${t("cartEmpty")}</li>`;
   document.getElementById("cartTotal").textContent=egp(c.reduce((s,i)=>s+i.price,0));
   bump("cartCount",c.length);bump("cartCount2",c.length);
 }
@@ -129,7 +130,7 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-add]"),r=e.target.closest("[data-rm]"),w=e.target.closest("[data-wish]"),v=e.target.closest("[data-all]");
   if(a){const p=products().find(x=>x.id==a.dataset.add);const c=cart();c.push(p);localStorage.setItem("hw_cart",JSON.stringify(c));renderCart();openPanel("drawer")}
   if(w){const id=+w.dataset.wish,l=wish(),i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);setWish(l);renderWish();if(w.classList.contains("heart")){w.classList.remove("pop");void w.offsetWidth;w.classList.add("pop")}}
-  if(v){const r2=document.getElementById("rail-"+v.dataset.all),on=r2.classList.toggle("all");v.textContent=on?"عرض أقل":"عرض الكل";r2.dispatchEvent(new Event("scroll"))}
+  if(v){const r2=document.getElementById("rail-"+v.dataset.all),on=r2.classList.toggle("all");v.textContent=on?t("less"):t("all");r2.dispatchEvent(new Event("scroll"))}
   if(e.target.closest("#openWish,#tabWish"))openPanel("wishSheet");
   if(e.target.closest("#closeWish,#backdrop,#wishShop"))closePanels();
   if(r){const c=cart();c.splice(+r.dataset.rm,1);localStorage.setItem("hw_cart",JSON.stringify(c));renderCart()}
@@ -138,14 +139,14 @@ document.addEventListener("click",e=>{
   const tb=e.target.closest(".tab[data-tab]");if(tb){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t===tb));closePanels();document.querySelectorAll(".tab[data-tab]").forEach(t=>t.classList.toggle("on",t===tb))}
   if(e.target.closest("#sendOrder")){
     const c=cart(),name=document.getElementById("cName").value.trim(),addr=document.getElementById("cAddr").value.trim();
-    if(!c.length||!name||!addr){alert("اكتبي الاسم والعنوان وضيفي منتج للسلة");return}
+    if(!c.length||!name||!addr){alert(t("fill"));return}
     const total=c.reduce((s,i)=>s+i.price,0), st=load("hw_settings");
     const orders=load("hw_orders");
     orders.unshift({id:Math.max(1000,...orders.map(o=>o.id))+1,name,city:addr,items:c.map(i=>i.name).join("، "),total,status:"قيد الانتظار",date:new Date().toISOString().slice(0,10)});
     save("hw_orders",orders);
-    const msg=`طلب جديد\nالاسم: ${name}\nالعنوان: ${addr}\n`+c.map(i=>`- ${i.name} (${i.price} ج.م)`).join("\n")+`\nالإجمالي: ${total} ج.م`;
+    const msg=`${t("msgNew")}\n${t("msgName")}: ${name}\n${t("msgAddr")}: ${addr}\n`+c.map(i=>`- ${prodName(i)} (${i.price} ${t("cur")})`).join("\n")+`\n${t("msgTotal")}: ${total} ${t("cur")}`;
     localStorage.setItem("hw_cart","[]");renderCart();
-    if(!st.whatsapp){alert("نموذج مبدئي: الطلب اتسجل في لوحة التحكم، وهنا كان هيتبعت على واتساب المحل.\n\n"+msg);return}
+    if(!st.whatsapp){alert(t("demoOrder")+"\n\n"+msg);return}
     window.open(`https://wa.me/${st.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
   }
 });

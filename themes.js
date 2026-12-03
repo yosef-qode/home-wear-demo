@@ -30,16 +30,21 @@ function applyStyle(id){
   try{localStorage.setItem("hw_style",s.id)}catch{}
   document.querySelectorAll("[data-style-id]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.styleId===s.id));
 }
+function buildPanel(){
+  let p=document.getElementById("stylePanel"),f=document.getElementById("styleFab");
+  if(!p){p=document.createElement("div");p.className="stylepanel";p.id="stylePanel";p.setAttribute("role","dialog");document.body.appendChild(p)}
+  if(!f){f=document.createElement("button");f.className="stylefab";f.id="styleFab";document.body.appendChild(f)}
+  const open=p.classList.contains("open");
+  p.setAttribute("aria-label",t("panel"));f.textContent=t("fab");
+  const S=I18N[LANG].st,T=I18N[LANG].th;
+  p.innerHTML='<div class="dhead"><h3 style="font-size:22px">'+t("panel")+' <span class="devtag">'+t("devTag")+'</span></h3><button class="xbtn" id="closeStyle" aria-label="'+t("close")+'"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="devnote">'+t("devNote")+'</p><h4>'+t("styles")+'</h4><div class="chips">'+STYLES.map(s=>`<button type="button" class="sbtn" data-style-id="${s.id}" aria-pressed="false">${S[s.id][0]}<small>${S[s.id][1]}</small></button>`).join("")+'</div><h4>'+t("colors")+'</h4><div class="chips">'+THEMES.map(h=>`<button type="button" class="tbtn" data-theme="${h.id}" aria-pressed="false"><i style="background:${h.v.rose};border-color:${h.v.rd}"></i>${T[h.id][0]}<small>${T[h.id][1]}</small></button>`).join("")+'</div>';
+  p.classList.toggle("open",open);
+  applyTheme(localStorage.getItem("hw_theme")||"peach");applyStyle(localStorage.getItem("hw_style")||"soft");
+}
 (function(){
   let id="peach",st="soft";try{id=localStorage.getItem("hw_theme")||"peach";st=localStorage.getItem("hw_style")||"soft"}catch{}
   applyTheme(id);applyStyle(st);
-  document.addEventListener("DOMContentLoaded",()=>{
-    const p=document.createElement("div");p.className="stylepanel";p.id="stylePanel";p.setAttribute("role","dialog");p.setAttribute("aria-label","الستايل والألوان");
-    p.innerHTML='<div class="dhead"><h3 style="font-size:22px">الستايل والألوان</h3><button class="xbtn" id="closeStyle" aria-label="إغلاق">✕</button></div><h4>الستايل</h4><div class="chips">'+STYLES.map(s=>`<button type="button" class="sbtn" data-style-id="${s.id}" aria-pressed="false">${s.name}<small>${s.tag}</small></button>`).join("")+'</div><h4>الألوان</h4><div class="chips">'+themeButtons()+'</div>';
-    document.body.appendChild(p);
-    const fab=document.createElement("button");fab.className="stylefab";fab.id="styleFab";fab.textContent="الستايل والألوان";document.body.appendChild(fab);
-    applyTheme(id);applyStyle(st);
-  });
+  document.addEventListener("DOMContentLoaded",buildPanel);
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-theme]");if(b)applyTheme(b.dataset.theme);
     const s=e.target.closest("[data-style-id]");if(s)applyStyle(s.dataset.styleId);

@@ -21,7 +21,7 @@ nav.links a:hover,nav.links a:focus-visible,nav.links a:active{color:var(--cocoa
 .hero p{color:var(--muted);max-width:440px;margin-bottom:26px}
 .btn{display:inline-block;background:var(--rd);color:#fff;border:0;border-radius:var(--rs);padding:11px 26px}
 .btn:hover,.btn:focus-visible,.btn:active{background:var(--rh)}
-.btn.ghost{background:none;color:var(--cocoa);border:1px solid var(--cocoa);margin-right:10px}
+.btn.ghost{background:none;color:var(--cocoa);border:1px solid var(--cocoa);margin-inline-start:10px}
 .btn.ghost:hover,.btn.ghost:focus-visible,.btn.ghost:active{background:var(--cocoa);color:var(--cream)}
 .hero-art{aspect-ratio:4/5;border-radius:var(--hero-r);background:var(--blush);display:grid;place-items:center;color:var(--rd);text-align:center;font-size:15px;border:1px solid var(--line)}
 section{padding:64px 0}
@@ -168,7 +168,6 @@ td button{border:0;background:none;color:var(--rd)}
 .card:hover{transform:translateY(-4px)}
 .card .ph{position:relative;overflow:hidden}
 .card .ph .pic{display:grid;place-items:center;width:100%;height:100%;transition:transform .5s}
-.card:hover .ph .pic{transform:scale(1.06)}
 .card button.heart{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;padding:0;border-radius:var(--pill);display:grid;place-items:center;background:rgba(255,255,255,.9);border:0;color:var(--rd)}
 .card button.heart svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
 .card button.heart[aria-pressed=true] svg{fill:currentColor}
@@ -192,7 +191,8 @@ td button{border:0;background:none;color:var(--rd)}
 .drawer{z-index:30;padding-bottom:22px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .dhead h3{margin:0}
-.xbtn{width:36px;height:36px;border-radius:50%;border:0;background:var(--sand);color:var(--cocoa);font-size:16px;display:grid;place-items:center;padding:0}
+.xbtn{width:36px;height:36px;flex:none;border-radius:50%;border:0;background:var(--sand);color:var(--cocoa);display:flex;align-items:center;justify-content:center;padding:0;line-height:0}
+.xbtn svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .drawer .emp,.sheet .emp{text-align:center;color:var(--muted);padding:26px 0}
 .drawer .emp svg,.sheet .emp svg{width:44px;height:44px;fill:none;stroke:var(--rose);stroke-width:1.5;display:block;margin:0 auto 8px}
 .sheet{position:fixed;inset-inline:0;bottom:0;max-height:80vh;overflow:auto;background:var(--white);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:40;padding:10px 20px 26px;max-width:640px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
@@ -269,3 +269,11 @@ html[data-style=minimal] section{padding:80px 0}
   .rowhead h3{font-size:22px}
   .countdown{font-size:13px;gap:6px}
 }
+
+/* ===== photos, language button, preview note ===== */
+.card .ph .pic img,.hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-art{overflow:hidden;padding:0}
+.ibtn.lang{width:auto;min-width:42px;padding:0 12px;font-size:14px;font-weight:700;font-family:inherit}
+.devtag{display:inline-block;vertical-align:middle;font-size:12px;font-weight:700;background:var(--sand);color:var(--rd);border-radius:var(--pill);padding:0 10px;line-height:1.8}
+.devnote{margin:0 0 6px;font-size:14px;color:var(--muted);background:var(--cream);border:1px dashed var(--line);border-radius:var(--rs);padding:8px 12px}
+footer a{text-decoration:underline}
