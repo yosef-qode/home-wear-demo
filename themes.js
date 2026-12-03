@@ -17,12 +17,34 @@ function applyTheme(id){
 function themeButtons(){
   return THEMES.map(t=>`<button type="button" class="tbtn" data-theme="${t.id}" aria-pressed="false"><i style="background:${t.v.rose};border-color:${t.v.rd}"></i>${t.name}<small>${t.tag}</small></button>`).join("");
 }
+const STYLES=[
+ {id:"soft",name:"ناعم",tag:"دائري وهادي"},
+ {id:"editorial",name:"مجلة",tag:"خطوط رفيعة وزوايا حادة"},
+ {id:"bold",name:"جريء",tag:"حدود سميكة وظل"},
+ {id:"glass",name:"زجاجي",tag:"شفاف وضبابي"},
+ {id:"minimal",name:"بسيط",tag:"مساحات واسعة"}
+];
+function applyStyle(id){
+  const s=STYLES.find(x=>x.id===id)||STYLES[0];
+  document.documentElement.setAttribute("data-style",s.id);
+  try{localStorage.setItem("hw_style",s.id)}catch{}
+  document.querySelectorAll("[data-style-id]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.styleId===s.id));
+}
 (function(){
-  let id="peach";try{id=localStorage.getItem("hw_theme")||"peach"}catch{}
-  applyTheme(id);
+  let id="peach",st="soft";try{id=localStorage.getItem("hw_theme")||"peach";st=localStorage.getItem("hw_style")||"soft"}catch{}
+  applyTheme(id);applyStyle(st);
   document.addEventListener("DOMContentLoaded",()=>{
-    const bar=document.createElement("div");bar.className="themebar";bar.setAttribute("role","group");bar.setAttribute("aria-label","قوايم الألوان");
-    bar.innerHTML="<span>جرّبي الألوان:</span>"+themeButtons();document.body.appendChild(bar);applyTheme(id);
+    const p=document.createElement("div");p.className="stylepanel";p.id="stylePanel";p.setAttribute("role","dialog");p.setAttribute("aria-label","الستايل والألوان");
+    p.innerHTML='<div class="dhead"><h3 style="font-size:22px">الستايل والألوان</h3><button class="xbtn" id="closeStyle" aria-label="إغلاق">✕</button></div><h4>الستايل</h4><div class="chips">'+STYLES.map(s=>`<button type="button" class="sbtn" data-style-id="${s.id}" aria-pressed="false">${s.name}<small>${s.tag}</small></button>`).join("")+'</div><h4>الألوان</h4><div class="chips">'+themeButtons()+'</div>';
+    document.body.appendChild(p);
+    const fab=document.createElement("button");fab.className="stylefab";fab.id="styleFab";fab.textContent="الستايل والألوان";document.body.appendChild(fab);
+    applyTheme(id);applyStyle(st);
   });
-  document.addEventListener("click",e=>{const b=e.target.closest("[data-theme]");if(b)applyTheme(b.dataset.theme)});
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-theme]");if(b)applyTheme(b.dataset.theme);
+    const s=e.target.closest("[data-style-id]");if(s)applyStyle(s.dataset.styleId);
+    const p=document.getElementById("stylePanel");if(!p)return;
+    if(e.target.closest("#styleFab,#tabStyle"))p.classList.toggle("open");
+    else if(e.target.closest("#closeStyle")||!e.target.closest("#stylePanel"))p.classList.remove("open");
+  });
 })();

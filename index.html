@@ -6,16 +6,18 @@
 <title>دفا | ملابس بيتي حريمي</title>
 <meta name="description" content="بيجامات وقمصان نوم وهوم وير ناعمة ودافية. نموذج مبدئي.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
-<script src="themes.js?v=6"></script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="themes.js?v=7"></script>
 </head>
-<body>
+<body id="top">
+<div class="countdown" id="countdown"><span>عرض الشتا ينتهي بعد</span><span class="t"><b id="cdH">00</b><b id="cdM">00</b><b id="cdS">00</b></span></div>
 <div class="notice">نموذج مبدئي للتصميم: الاسم والمنتجات والأسعار مؤقتة</div>
 <header class="top"><div class="wrap bar">
   <a class="logo" href="#" data-store>دفا</a>
   <nav class="links"><a href="#cats">التصنيفات</a><a href="#shop">المنتجات</a><a href="#how">طريقة الطلب</a><a href="admin.html">لوحة التحكم</a></nav>
-  <button class="cart-btn" id="openCart">السلة<b id="cartCount">0</b></button>
+  <div class="hact"><button class="ibtn" id="openWish" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z"/></svg><span class="n" id="wishCount" hidden>0</span></button><button class="ibtn" id="openCart" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="n" id="cartCount" hidden>0</span></button></div>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -29,40 +31,53 @@
 </div></div>
 
 <section><div class="wrap perks">
-  <div class="perk"><h3>خامات ناعمة</h3><p>قطن وستان لطيف على الجلد</p></div>
-  <div class="perk"><h3>مقاسات متنوعة</h3><p>من S لحد XXL</p></div>
-  <div class="perk"><h3>توصيل لكل مصر</h3><p>لكل المحافظات</p></div>
-  <div class="perk"><h3>اطلبي بسهولة</h3><p>الطلب يوصلنا على واتساب</p></div>
+  <div class="perk rv"><h3>خامات ناعمة</h3><p>قطن وستان لطيف على الجلد</p></div>
+  <div class="perk rv"><h3>مقاسات متنوعة</h3><p>من S لحد XXL</p></div>
+  <div class="perk rv"><h3>توصيل لكل مصر</h3><p>لكل المحافظات</p></div>
+  <div class="perk rv"><h3>اطلبي بسهولة</h3><p>الطلب يوصلنا على واتساب</p></div>
 </div></section>
 
 <section id="cats" style="padding-top:0"><div class="wrap">
-  <div class="title"><h2>تسوّقي حسب التصنيف</h2></div>
+  <div class="title rv"><h2>تسوّقي حسب التصنيف</h2></div>
   <div class="cats" id="catList"></div>
 </div></section>
 
 <section id="shop" style="padding-top:0"><div class="wrap">
-  <div class="title"><h2>المنتجات</h2><p>منتجات تجريبية لحد ما الكولكشن الجديد يوصل</p></div>
-  <div class="grid" id="products"></div>
+  <div class="title rv"><h2>المنتجات</h2><p>منتجات تجريبية لحد ما الكولكشن الجديد يوصل</p></div>
+  <div id="rows"></div>
 </div></section>
 
 <section id="how" style="background:var(--sand)"><div class="wrap">
-  <div class="title"><h2>طريقة الطلب</h2></div>
+  <div class="title rv"><h2>طريقة الطلب</h2></div>
   <div class="steps">
-    <div class="step"><h3>اختاري</h3><p>ضيفي اللي عجبك للسلة.</p></div>
-    <div class="step"><h3>اكتبي بياناتك</h3><p>الاسم والعنوان، والطلب يتجهز لك جاهز للإرسال.</p></div>
-    <div class="step"><h3>ابعتيه على واتساب</h3><p>نأكد معاكي ونوصّلك لحد باب البيت.</p></div>
+    <div class="step rv"><h3>اختاري</h3><p>ضيفي اللي عجبك للسلة.</p></div>
+    <div class="step rv"><h3>اكتبي بياناتك</h3><p>الاسم والعنوان، والطلب يتجهز لك جاهز للإرسال.</p></div>
+    <div class="step rv"><h3>ابعتيه على واتساب</h3><p>نأكد معاكي ونوصّلك لحد باب البيت.</p></div>
   </div>
 </div></section>
 
 <footer><div class="wrap">دفا · ملابس بيتي حريمي · نموذج مبدئي<br><a href="admin.html">لوحة التحكم (تجريبية)</a></div></footer>
 
-<aside class="drawer" id="drawer">
-  <button class="close" id="closeCart">إغلاق ✕</button>
-  <h3>سلتك</h3>
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <div class="dhead"><h3>سلتك</h3><button class="xbtn" id="closeCart" aria-label="إغلاق">✕</button></div>
   <ul id="cartList"></ul>
   <div class="total"><span>الإجمالي</span><span id="cartTotal"></span></div>
   <label>الاسم<input id="cName" autocomplete="name"></label><label>العنوان بالتفصيل<input id="cAddr" autocomplete="street-address"></label>
   <button class="btn" id="sendOrder" style="margin-top:12px">ابعتي الطلب على واتساب</button>
 </aside>
-<script src="app.js?v=6"></script>
+<section class="sheet" id="wishSheet" aria-label="المفضلة">
+  <div class="grab"></div>
+  <div class="dhead"><div><div class="cap" id="wishCap">0 منتج محفوظ</div><h3>المفضلة</h3></div><button class="xbtn" id="closeWish" aria-label="إغلاق">✕</button></div>
+  <ul id="wishList"></ul>
+  <div class="foot"><a class="btn" href="#shop" id="wishShop">كملي تسوّق</a></div>
+</section>
+<nav class="tabbar" id="tabbar" aria-label="التنقل">
+  <a class="tab on" href="#top" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>الرئيسية</a>
+  <a class="tab" href="#shop" data-tab="shop"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>المنتجات</a>
+  <button class="tab" id="tabWish"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z"/></svg>المفضلة<span class="n" id="wishCount2" hidden>0</span></button>
+  <button class="tab" id="tabCart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>السلة<span class="n" id="cartCount2" hidden>0</span></button>
+  <button class="tab" id="tabStyle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="15" cy="14" r="1"/></svg>الستايل</button>
+</nav>
+<script src="app.js?v=7"></script>
 </body></html>
