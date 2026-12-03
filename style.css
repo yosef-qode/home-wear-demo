@@ -70,11 +70,17 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line)}
 td button{border:0;background:none;color:var(--rd)}
 .tip{background:var(--sand);border-radius:10px;padding:10px 14px;font-size:15px;margin-bottom:20px}
+@media(max-width:1080px){
+  nav.links{gap:14px;font-size:15px}
+}
 @media(max-width:800px){
   .hero .wrap{grid-template-columns:1fr}.hero-art{max-width:300px;margin:0 auto}
   .hero h1{font-size:38px}
   .perks,.cats,.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}
-  nav.links{display:none}
+  .notice{font-size:13px;line-height:1.7}
+  .bar{flex-wrap:wrap;height:auto;min-height:58px;padding:8px 0;gap:4px 12px}
+  .logo{font-size:26px}
+  nav.links{order:3;width:100%;justify-content:center;gap:18px;font-size:14px;padding-top:8px;border-top:1px solid var(--line)}
 }
 
 .drawer label{display:block;font-size:14px;color:var(--muted);margin-top:8px}
