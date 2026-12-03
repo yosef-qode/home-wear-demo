@@ -46,6 +46,10 @@ subs(){return `<h1>المشتركون</h1><p class="lead">إيميلات الق�
 settings(){const s=load("hw_settings");return `<h1>الإعدادات</h1><p class="lead">اسم المتجر والتواصل والألوان</p>
   ${panel("المتجر",`<form data-settings><div class="row2">${field("اسم المتجر","store",`value="${esc(s.store)}" required`)}${field("رقم واتساب الطلبات (بصيغة دولية بدون +)","whatsapp",`value="${esc(s.whatsapp)}" inputmode="numeric"`)}</div>
   ${field("رسوم التوصيل (ج.م)","fee",`type="number" min="0" value="${s.fee}"`)}<button class="btn" style="margin-top:16px">حفظ</button></form>`)}
+  ${panel("العد التنازلي في أعلى الموقع",(c=>`<form data-cd><label class="chk"><input type="checkbox" name="on"${c.on?" checked":""}> إظهار العد التنازلي</label>
+  <div class="row2">${field("تاريخ ووقت الانتهاء","end",`type="datetime-local" value="${esc(c.end)}"`)}${field("النص بالعربي","ar",`value="${esc(c.ar)}" placeholder="عرض الشتا ينتهي بعد"`)}</div>
+  ${field("النص بالإنجليزي","en",`dir="ltr" value="${esc(c.en)}" placeholder="Winter sale ends in"`)}
+  <p class="lead" style="margin-top:10px">لو سبتي التاريخ فاضي، العد بيبدأ من ٣٦ ساعة وبيعيد نفسه. النص الفاضي يرجع للنص الافتراضي.</p><button class="btn" style="margin-top:8px">حفظ</button></form>`)(load("hw_countdown")))}
   ${panel("ألوان الموقع",`<p class="lead">اختاري قايمة ألوان، وبتتطبق على الموقع واللوحة.</p><div class="themes" style="display:flex;flex-wrap:wrap;gap:8px">${themeButtons()}</div>`)}
   ${panel("بيانات التجربة",`<button class="btn ghost" data-reset style="margin:0">رجوع للبيانات التجريبية</button>`)}`}
 };
@@ -89,6 +93,7 @@ document.addEventListener("submit",e=>{
     else{const l=load(k);if(d.price!==undefined)d.price=+d.price;if(d.stock!==undefined)d.stock=+d.stock;if(d.pct!==undefined){d.pct=+d.pct;d.on=true}
       l.unshift({id:nid(l),...d});save(k,l)}
     draw()}
+  if(f.hasAttribute("data-cd")){e.preventDefault();const x=Object.fromEntries(new FormData(f));save("hw_countdown",{on:!!x.on,end:x.end||"",ar:(x.ar||"").trim(),en:(x.en||"").trim()});draw()}
   if(f.hasAttribute("data-settings")){e.preventDefault();const d=Object.fromEntries(new FormData(f));d.fee=+d.fee;save("hw_settings",d);draw()}
 });
 addEventListener("hashchange",()=>{cur=location.hash.slice(1)||"dash";draw()});

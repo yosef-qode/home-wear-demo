@@ -1,8 +1,9 @@
 // عربي / English: النصوص هنا، والاختيار بيتحفظ في المتصفح.
+const cdLbl=(l,d)=>{try{const c=JSON.parse(localStorage.getItem("hw_countdown"));const v=c&&c[l]&&String(c[l]).trim();return v?v.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m])):d}catch{return d}};
 const I18N={
  ar:{
   title:"دفا | ملابس بيتي حريمي",
-  cd:"عرض الشتا ينتهي بعد",
+  cd:()=>cdLbl("ar","عرض الشتا ينتهي بعد"),
   notice:"نموذج مبدئي للتصميم: الاسم والمنتجات والأسعار مؤقتة",
   nCats:"التصنيفات",nShop:"المنتجات",nHow:"طريقة الطلب",nAdmin:"لوحة التحكم",
   heroSmall:"ملابس بيتي حريمي",heroH:"دفا البيت<br>يبدأ من هدومك",
@@ -31,7 +32,7 @@ const I18N={
  },
  en:{
   title:"Dafa | Women's Homewear",
-  cd:"Winter sale ends in",
+  cd:()=>cdLbl("en","Winter sale ends in"),
   notice:"Design draft: name, products and prices are placeholders",
   nCats:"Categories",nShop:"Products",nHow:"How to order",nAdmin:"Admin",
   heroSmall:"Women's homewear",heroH:"Home comfort<br>starts with what you wear",

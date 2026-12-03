@@ -34,7 +34,8 @@ const DEFAULTS = {
     {id:2,name:"سلمى",text:"شكرا، الطلب وصل",read:true}
   ],
   hw_subs:[{id:1,email:"mona@example.com"},{id:2,email:"heba@example.com"},{id:3,email:"nora@example.com"}],
-  hw_settings:{store:"دفا",whatsapp:"",fee:50}
+  hw_settings:{store:"دفا",whatsapp:"",fee:50},
+  hw_countdown:{on:true,end:"",ar:"",en:""}
 };
 const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?structuredClone(DEFAULTS[k]):v}catch{return structuredClone(DEFAULTS[k])}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
@@ -118,12 +119,19 @@ function closePanels(){
 }
 function countdown(){
   const el=document.getElementById("countdown");if(!el)return;
-  let end=+localStorage.getItem("hw_sale_end")||0;
-  if(end<Date.now()){end=Date.now()+(36*3600+25*60)*1000;localStorage.setItem("hw_sale_end",end)}
+  const cfg=load("hw_countdown");
+  if(!cfg.on){el.hidden=true;return}
+  el.hidden=false;
+  let end=cfg.end?new Date(cfg.end).getTime():0;
+  if(!end||isNaN(end)){
+    end=+localStorage.getItem("hw_sale_end")||0;
+    if(end<Date.now()){end=Date.now()+(36*3600+25*60)*1000;localStorage.setItem("hw_sale_end",end)}
+  }
   const p=n=>String(n).padStart(2,"0");
   const tick=()=>{let s=Math.max(0,Math.floor((end-Date.now())/1000));
-    document.getElementById("cdH").textContent=p(Math.floor(s/3600));document.getElementById("cdM").textContent=p(Math.floor(s%3600/60));document.getElementById("cdS").textContent=p(s%60);
-    if(s===0){localStorage.removeItem("hw_sale_end")}};
+    const h=Math.floor(s/3600);
+    document.getElementById("cdH").textContent=p(h);document.getElementById("cdM").textContent=p(Math.floor(s%3600/60));document.getElementById("cdS").textContent=p(s%60);
+    if(s===0&&!cfg.end){localStorage.removeItem("hw_sale_end")}};
   tick();setInterval(tick,1000);
 }
 document.addEventListener("click",e=>{
