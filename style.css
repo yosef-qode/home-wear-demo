@@ -14,7 +14,7 @@ header.top{background:var(--white);border-bottom:1px solid var(--line);position:
 .logo{font-family:"Aref Ruqaa",serif;font-size:30px;color:var(--rose-dark)}
 nav.links{display:flex;gap:26px;font-size:16px}
 nav.links a{color:var(--muted)}
-nav.links a:hover{color:var(--cocoa)}
+nav.links a:hover,nav.links a:focus-visible,nav.links a:active{color:var(--cocoa)}
 .cart-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--cocoa)}
 .cart-btn b{background:var(--rose);color:#fff;border-radius:999px;padding:0 8px;margin-right:6px;font-size:14px}
 .hero{background:var(--sand);padding:72px 0}
@@ -23,9 +23,9 @@ nav.links a:hover{color:var(--cocoa)}
 .hero h1{font-family:"Aref Ruqaa",serif;font-size:50px;line-height:1.5;margin:6px 0 12px}
 .hero p{color:var(--muted);max-width:440px;margin-bottom:26px}
 .btn{display:inline-block;background:var(--rose-dark);color:#fff;border:0;border-radius:10px;padding:11px 26px}
-.btn:hover{background:#94545a}
+.btn:hover,.btn:focus-visible,.btn:active{background:#94545a}
 .btn.ghost{background:none;color:var(--cocoa);border:1px solid var(--cocoa);margin-right:10px}
-.btn.ghost:hover{background:var(--cocoa);color:var(--cream)}
+.btn.ghost:hover,.btn.ghost:focus-visible,.btn.ghost:active{background:var(--cocoa);color:var(--cream)}
 .hero-art{aspect-ratio:4/5;border-radius:200px 200px 16px 16px;background:var(--blush);display:grid;place-items:center;color:var(--rose-dark);text-align:center;font-size:15px;border:1px solid var(--line)}
 section{padding:64px 0}
 .title{text-align:center;margin-bottom:36px}
@@ -47,7 +47,7 @@ section{padding:64px 0}
 .card .cat-name{font-size:13px;color:var(--muted)}
 .price{margin:4px 0 10px;color:var(--rose-dark);font-weight:700}
 .card button{width:100%;background:none;border:1px solid var(--rose-dark);color:var(--rose-dark);border-radius:8px;padding:6px}
-.card button:hover{background:var(--rose-dark);color:#fff}
+.card button:hover,.card button:focus-visible,.card button:active{background:var(--rose-dark);color:#fff}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
 .step{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px;counter-increment:s}
 .step::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blush);color:var(--rose-dark);margin-bottom:8px}
@@ -79,3 +79,6 @@ td button{border:0;background:none;color:var(--rose-dark)}
   .perks,.cats,.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}
   nav.links{display:none}
 }
+
+.drawer label{display:block;font-size:14px;color:var(--muted);margin-top:8px}
+.drawer label input{margin-top:2px}
