@@ -230,7 +230,7 @@ td button{border:0;background:none;color:var(--rd)}
 .tab .n[hidden],.ibtn .n[hidden]{display:none}
 .tab .n{position:absolute;top:2px;inset-inline-start:calc(50% + 6px);min-width:17px;height:17px;border-radius:var(--pill);background:var(--rd);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 3px}
 .tab.on,.tab:active{color:var(--rd)}
-.stylefab{position:fixed;z-index:35;bottom:18px;inset-inline-end:16px;border:0;background:var(--cocoa);color:var(--cream);border-radius:var(--pill);padding:8px 16px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.stylefab{width:auto;padding:0 14px;font-size:14px;white-space:nowrap}
 .stylepanel{position:fixed;inset-inline:0;bottom:0;z-index:45;background:var(--white);border-radius:22px 22px 0 0;padding:10px 18px 24px;transform:translateY(105%);transition:transform .3s;max-width:640px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.2);max-height:80vh;overflow:auto}
 .stylepanel.open{transform:none}
 .stylepanel h4{margin:10px 0 6px;font-size:15px;color:var(--muted)}
@@ -302,3 +302,50 @@ html[data-style=minimal] .btn.ghost{border-width:1px}
 .devtag{display:inline-block;vertical-align:middle;font-size:12px;font-weight:700;background:var(--sand);color:var(--rd);border-radius:var(--pill);padding:0 10px;line-height:1.8}
 .devnote{margin:0 0 6px;font-size:14px;color:var(--muted);background:var(--cream);border:1px dashed var(--line);border-radius:var(--rs);padding:8px 12px}
 footer a{text-decoration:underline}
+
+/* ===== round 3: filters grid, hero spacing, photo tone, admin login and dashboard ===== */
+button.cat{font:inherit;color:inherit;cursor:pointer;width:100%}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.fbtn{background:var(--white);border:1px solid var(--line);border-radius:var(--pill);padding:4px 18px;color:var(--cocoa);font-size:15px}
+.fbtn[aria-pressed=true]{background:var(--rd);border-color:var(--rd);color:#fff;font-weight:700}
+.fbtn:hover,.fbtn:focus-visible{border-color:var(--rd)}
+html[data-style=bold] .fbtn{border:2px solid var(--cocoa)}
+html[data-style=bold] .fbtn[aria-pressed=true]{border-color:var(--rd)}
+html[data-style=editorial] .fbtn,html[data-style=minimal] .fbtn{border-radius:2px}
+.rail.grid-all{min-height:0}
+.card .ph .pic{background:var(--sand)}
+.card .ph .pic::after{content:"";position:absolute;inset:0;background:var(--blush);mix-blend-mode:soft-light;opacity:.35;pointer-events:none}
+.card .ph .pic{position:relative}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,var(--sand),var(--blush))}
+.login form{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px;width:100%;max-width:380px}
+.login h1{font-family:var(--hf);font-size:30px;color:var(--rd);margin-bottom:2px}
+.login p{color:var(--muted);font-size:15px;margin-bottom:10px}
+.login label{display:block;font-size:15px;color:var(--muted);margin-top:10px}
+.login input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--rs);font:inherit;background:var(--cream);color:var(--cocoa)}
+.login .btn{width:100%;margin-top:18px}
+.login .hint{font-size:13px;margin:12px 0 0}
+.dgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+.dgrid .panel{margin-bottom:0}
+.dgrid h3{margin-bottom:10px}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bars .bl{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.bars .bt{height:10px;border-radius:var(--pill);background:var(--sand);overflow:hidden;margin-top:3px}
+.bars .bt i{display:block;height:100%;background:var(--rd);border-radius:var(--pill)}
+@media(max-width:800px){
+  .hero{padding:28px 0 32px}
+  .hero .wrap{gap:20px}
+  .hero h1{font-size:34px;line-height:1.45}
+  .hero p{margin-bottom:18px}
+  .hero-art{max-width:260px}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
+  .stylefab{display:none}
+}
+.stylefab{display:inline-flex;align-items:center;gap:8px}
+.stylefab svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1100px){
+  .stylefab{width:42px;padding:0;justify-content:center}
+  .stylefab .ftxt{display:none}
+  nav.links{gap:16px;font-size:15px}
+  .hact{gap:8px}
+}
+@media(max-width:800px){.stylefab{display:none}}

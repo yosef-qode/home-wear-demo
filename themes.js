@@ -33,9 +33,9 @@ function applyStyle(id){
 function buildPanel(){
   let p=document.getElementById("stylePanel"),f=document.getElementById("styleFab");
   if(!p){p=document.createElement("div");p.className="stylepanel";p.id="stylePanel";p.setAttribute("role","dialog");document.body.appendChild(p)}
-  if(!f){f=document.createElement("button");f.className="stylefab";f.id="styleFab";document.body.appendChild(f)}
+  if(!f){f=document.createElement("button");f.className="ibtn stylefab";f.id="styleFab";f.type="button";const h=document.querySelector(".hact");(h||document.body).insertBefore(f,h?h.firstChild:null)}
   const open=p.classList.contains("open");
-  p.setAttribute("aria-label",t("panel"));f.textContent=t("fab");
+  p.setAttribute("aria-label",t("panel"));f.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="15" cy="14" r="1"/></svg><span class="ftxt">'+t("fab")+"</span>";f.setAttribute("aria-label",t("fab"));
   const S=I18N[LANG].st,T=I18N[LANG].th;
   p.innerHTML='<div class="dhead"><h3 style="font-size:22px">'+t("panel")+' <span class="devtag">'+t("devTag")+'</span></h3><button class="xbtn" id="closeStyle" aria-label="'+t("close")+'"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="devnote">'+t("devNote")+'</p><h4>'+t("styles")+'</h4><div class="chips">'+STYLES.map(s=>`<button type="button" class="sbtn" data-style-id="${s.id}" aria-pressed="false">${S[s.id][0]}<small>${S[s.id][1]}</small></button>`).join("")+'</div><h4>'+t("colors")+'</h4><div class="chips">'+THEMES.map(h=>`<button type="button" class="tbtn" data-theme="${h.id}" aria-pressed="false"><i style="background:${h.v.rose};border-color:${h.v.rd}"></i>${T[h.id][0]}<small>${T[h.id][1]}</small></button>`).join("")+'</div>';
   p.classList.toggle("open",open);

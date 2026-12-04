@@ -84,16 +84,32 @@ function reveal(){
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
   els.forEach(e=>io.observe(e));
 }
+let FILTER="all";
+const BEST=[2,3,5,7];
+function gridHTML(){
+  const all=products(),l=FILTER==="all"?all:all.filter(p=>p.cat===FILTER);
+  return l.map(cardHTML).join("");
+}
 function renderStore(){
   const st=load("hw_settings");
   document.querySelectorAll("[data-store]").forEach(e=>e.textContent=st.store);
-  const cats=document.getElementById("catList");
-  if(cats)cats.innerHTML=load("hw_cats").map(c=>`<a class="cat" href="#shop">${esc(catName(c))}</a>`).join("");
+  const cats=load("hw_cats");
+  const cl=document.getElementById("catList");
+  if(cl)cl.innerHTML=cats.map(c=>`<button type="button" class="cat" data-filter="${esc(c)}">${esc(catName(c))}</button>`).join("");
   const el=document.getElementById("rows"); if(!el)return;
+  if(FILTER!=="all"&&!cats.includes(FILTER))FILTER="all";
   const all=products();
-  const groups=[["best",t("best"),all],...load("hw_cats").map((c,i)=>["c"+i,catName(c),all.filter(p=>p.cat===c)]).filter(g=>g[2].length)];
-  el.innerHTML=groups.map(g=>rowHTML(g[0],g[1],g[2])).join("");
-  groups.forEach(g=>setupRail(g[0]));reveal();
+  const best=all.filter(p=>p.stock>0).sort((a,b)=>((BEST.indexOf(a.id)+1)||99)-((BEST.indexOf(b.id)+1)||99)).slice(0,4);
+  el.innerHTML=`<div class="rowhead rv"><h3>${t("best")}</h3></div><div class="rail" id="rail-best">${best.map(cardHTML).join("")}</div><div class="dots" id="dots-best"></div>
+  <div class="rowhead rv" id="allgrid"><h3>${t("allProds")}</h3></div>
+  <div class="filters" id="filters" role="group">${["all",...cats].map(c=>`<button type="button" class="fbtn" data-filter="${esc(c)}" aria-pressed="${c===FILTER}">${c==="all"?t("filterAll"):esc(catName(c))}</button>`).join("")}</div>
+  <div class="rail all grid-all" id="rail-all">${gridHTML()}</div>`;
+  setupRail("best");reveal();
+}
+function setFilter(c){
+  FILTER=c;
+  document.querySelectorAll(".fbtn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filter===c));
+  const g=document.getElementById("rail-all");if(g){g.innerHTML=gridHTML();g.querySelectorAll(".rv:not(.in)").forEach(e=>e.classList.add("in"))}
 }
 function renderWish(){
   const ids=wish(),all=products(),items=ids.map(id=>all.find(p=>p.id===id)).filter(Boolean);
@@ -138,6 +154,8 @@ function countdown(){
   tick();setInterval(tick,1000);
 }
 document.addEventListener("click",e=>{
+  const fl=e.target.closest("[data-filter]");
+  if(fl){setFilter(fl.dataset.filter);if(fl.classList.contains("cat"))document.getElementById("allgrid").scrollIntoView({behavior:"smooth",block:"start"})}
   const a=e.target.closest("[data-add]"),r=e.target.closest("[data-rm]"),w=e.target.closest("[data-wish]"),v=e.target.closest("[data-all]");
   if(a){const p=products().find(x=>x.id==a.dataset.add);const c=cart();c.push(p);localStorage.setItem("hw_cart",JSON.stringify(c));renderCart();openPanel("drawer")}
   if(w){const id=+w.dataset.wish,l=wish(),i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);setWish(l);renderWish();if(w.classList.contains("heart")){w.classList.remove("pop");void w.offsetWidth;w.classList.add("pop")}}

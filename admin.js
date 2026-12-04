@@ -19,7 +19,9 @@ dash(){const c=counts(),st=(n,v,l)=>`<div class="stat"><div class="ic">${n}</div
   return `<h1>لوحة التحكم</h1><p class="lead">نظرة عامة على متجر ${esc(load("hw_settings").store)}</p>
   <div class="stats">${st("ج",egp(c.rev),"إجمالي الإيرادات")}${st("ط",c.orders,"إجمالي الطلبات")}${st("خ",c.sp,"الطلبات الخاصة")}${st("م",c.prods,"المنتجات")}
   ${st("ا",c.pending,"طلبات قيد الانتظار")}${st("ر",c.spNew,"طلبات خاصة للمراجعة")}${st("ر",c.unread,"رسائل غير مقروءة")}${st("ش",c.subs,"المشتركون")}</div>
-  ${c.low.length?`<div class="warn">يوجد ${c.low.length} منتج بمخزون منخفض أو غير متاح، راجعي <button class="linkbtn" data-go="products">المنتجات</button>.</div>`:""}`},
+  ${c.low.length?`<div class="warn" style="margin-bottom:18px">يوجد ${c.low.length} منتج بمخزون منخفض أو غير متاح، راجعي <button class="linkbtn" data-go="products">المنتجات</button>.</div>`:""}
+  <div class="dgrid">${panel("آخر الطلبات",tbl(["#","العميلة","الإجمالي","الحالة"],load("hw_orders").slice(0,5).map(o=>`<tr><td>${o.id}</td><td>${esc(o.name)}</td><td>${egp(o.total)}</td><td><span class="pill">${esc(o.status)}</span></td></tr>`)))}
+  ${panel("الطلبات حسب الحالة",`<div class="bars">${(o=>ORDER_ST.map(s=>{const n=o.filter(x=>x.status===s).length;return `<div><div class="bl"><span>${s}</span><b>${n.toLocaleString("ar-EG")}</b></div><div class="bt"><i style="width:${o.length?Math.round(n/o.length*100):0}%"></i></div></div>`}).join(""))(load("hw_orders"))}</div>`)}</div>`},
 alerts(){const c=counts(),a=[];
   if(c.pending)a.push(`${c.pending} طلب قيد الانتظار`);if(c.spNew)a.push(`${c.spNew} طلب خاص محتاج مراجعة`);if(c.unread)a.push(`${c.unread} رسالة غير مقروءة`);
   c.low.forEach(p=>a.push(`${p.name}: ${p.stock===0?"غير متاح":"المتبقي "+p.stock}`));
@@ -55,12 +57,13 @@ settings(){const s=load("hw_settings");return `<h1>الإعدادات</h1><p cla
 };
 let cur=location.hash.slice(1)||"dash";
 function draw(){
+  if(typeof authed==="function"&&!authed())return;
   if(!V[cur])cur="dash";const c=counts();
   const badge={alerts:c.pending+c.spNew+c.unread+c.low.length,orders:c.pending,msgs:c.unread};
   const st=load("hw_settings");
   document.getElementById("side").innerHTML=`<div class="brand">${esc(st.store)}</div><div class="sub">لوحة الإدارة (تجريبية)</div>`+
    NAV.map(([k,l])=>`<button data-go="${k}"${k===cur?' aria-current="page"':""}>${l}${badge[k]?`<span class="bdg">${badge[k].toLocaleString("ar-EG")}</span>`:""}</button>`).join("")+
-   `<hr><a href="index.html">عرض المتجر</a><a href="index.html">خروج</a>`;
+   `<hr><a href="index.html">عرض المتجر</a><a href="admin.html" data-logout>خروج</a>`;
   document.getElementById("main").innerHTML=V[cur]();
   document.querySelectorAll("#main table").forEach(t=>{const hs=[...t.querySelectorAll("th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{if(hs[i])c.dataset.l=hs[i]}))});
   const ct=NAV.find(n=>n[0]===cur);document.getElementById("curTitle").textContent=ct?ct[1]:"";
@@ -97,4 +100,13 @@ document.addEventListener("submit",e=>{
   if(f.hasAttribute("data-settings")){e.preventDefault();const d=Object.fromEntries(new FormData(f));d.fee=+d.fee;save("hw_settings",d);draw()}
 });
 addEventListener("hashchange",()=>{cur=location.hash.slice(1)||"dash";draw()});
-draw();
+const authed=()=>{try{return sessionStorage.getItem("hw_admin")==="1"}catch{return true}};
+function showLogin(){
+  document.body.innerHTML=`<div class="login"><form id="loginForm"><h1>${esc(load("hw_settings").store)}</h1><p>تسجيل الدخول للوحة الإدارة</p>
+  <label>اسم المستخدم<input name="u" autocomplete="username" value="sarah" required></label><label>كلمة السر<input name="p" type="password" autocomplete="current-password" required autofocus></label>
+  <button class="btn">دخول</button><p class="hint">نسخة تجريبية: اكتبي أي كلمة سر للدخول.</p><p class="hint"><a href="index.html" style="text-decoration:underline">الرجوع للمتجر</a></p></form></div>`;
+  document.getElementById("loginForm").onsubmit=e=>{e.preventDefault();try{sessionStorage.setItem("hw_admin","1")}catch{}location.reload()};
+  applyTheme(localStorage.getItem("hw_theme")||"peach");
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-logout]")){e.preventDefault();try{sessionStorage.removeItem("hw_admin")}catch{}location.href="admin.html"}});
+if(authed())draw();else showLogin();
