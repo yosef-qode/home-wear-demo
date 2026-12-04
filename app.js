@@ -23,7 +23,7 @@ const DEFAULTS = {
     {id:1,name:"ريم عادل",desc:"بيجامة بمقاس خاص ولون كحلي مع تطريز اسم",status:"جديد"},
     {id:2,name:"ياسمين طارق",desc:"طقم مطابق للأم والبنت",status:"قيد المراجعة"}
   ],
-  hw_codes:[{id:1,code:"DAFA10",pct:10,on:true},{id:2,code:"WINTER20",pct:20,on:false}],
+  hw_codes:[{id:1,code:"SARAH10",pct:10,on:true},{id:2,code:"WINTER20",pct:20,on:false}],
   hw_reviews:[
     {id:1,name:"منى",stars:5,text:"الخامة ناعمة جدا ودافية",shown:true},
     {id:2,name:"هبة",stars:4,text:"المقاس مظبوط والتوصيل سريع",shown:true},
@@ -34,10 +34,13 @@ const DEFAULTS = {
     {id:2,name:"سلمى",text:"شكرا، الطلب وصل",read:true}
   ],
   hw_subs:[{id:1,email:"mona@example.com"},{id:2,email:"heba@example.com"},{id:3,email:"nora@example.com"}],
-  hw_settings:{store:"دفا",whatsapp:"",fee:50},
+  hw_settings:{store:"Sarah New Fashion",whatsapp:"201011491837",fee:50},
   hw_countdown:{on:true,end:"",ar:"",en:""}
 };
-const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?structuredClone(DEFAULTS[k]):v}catch{return structuredClone(DEFAULTS[k])}};
+const load=k=>{try{let v=JSON.parse(localStorage.getItem(k));if(v==null)return structuredClone(DEFAULTS[k]);
+  if(k==="hw_settings"){if(!v.store||v.store==="دفا")v.store=DEFAULTS[k].store;if(!v.whatsapp)v.whatsapp=DEFAULTS[k].whatsapp}
+  if(k==="hw_codes"&&Array.isArray(v))v.forEach(c=>{if(c.code==="DAFA10")c.code="SARAH10"});
+  return v}catch{return structuredClone(DEFAULTS[k])}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const products=()=>load("hw_products");
 const cart=()=>JSON.parse(localStorage.getItem("hw_cart")||"[]");

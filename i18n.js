@@ -2,9 +2,9 @@
 const cdLbl=(l,d)=>{try{const c=JSON.parse(localStorage.getItem("hw_countdown"));const v=c&&c[l]&&String(c[l]).trim();return v?v.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m])):d}catch{return d}};
 const I18N={
  ar:{
-  title:"دفا | ملابس بيتي حريمي",
+  title:"Sarah New Fashion | ملابس بيتي حريمي",
   cd:()=>cdLbl("ar","عرض الشتا ينتهي بعد"),
-  notice:"نموذج مبدئي للتصميم: الاسم والمنتجات والأسعار مؤقتة",
+  notice:"نموذج مبدئي للتصميم: المنتجات والأسعار مؤقتة",
   nCats:"التصنيفات",nShop:"المنتجات",nHow:"طريقة الطلب",nAdmin:"لوحة التحكم",
   heroSmall:"ملابس بيتي حريمي",heroH:"دفا البيت<br>يبدأ من هدومك",
   heroP:"بيجامات وقمصان نوم وأرواب بخامات ناعمة، مصممة عشان تحسّي بالراحة والدفا كل يوم.",
@@ -14,7 +14,7 @@ const I18N={
   catsT:"تسوّقي حسب التصنيف",shopT:"المنتجات",shopP:"منتجات تجريبية لحد ما الكولكشن الجديد يوصل",
   howT:"طريقة الطلب",s1h:"اختاري",s1p:"ضيفي اللي عجبك للسلة.",s2h:"اكتبي بياناتك",s2p:"الاسم والعنوان، والطلب يتجهز لك جاهز للإرسال.",
   s3h:"ابعتيه على واتساب",s3p:"نأكد معاكي ونوصّلك لحد باب البيت.",
-  foot:"دفا · ملابس بيتي حريمي · نموذج مبدئي",footAdmin:"لوحة التحكم (تجريبية)",photos:"الصور من Pexels (رخصة استخدام مجاني)",
+  foot:"Sarah New Fashion · ملابس بيتي حريمي · نموذج مبدئي",footAdmin:"لوحة التحكم (تجريبية)",photos:"الصور من Pexels (رخصة استخدام مجاني)",
   cart:"سلتك",close:"إغلاق",name:"الاسم",addr:"العنوان بالتفصيل",total:"الإجمالي",send:"ابعتي الطلب على واتساب",
   wish:"المفضلة",wishMore:"كملي تسوّق",tHome:"الرئيسية",tShop:"المنتجات",tWish:"المفضلة",tCart:"السلة",tStyle:"الستايل",nav:"التنقل",
   saved:n=>n+" منتج محفوظ",off:p=>"خصم "+p+"%",left:n=>"باقي "+n,
@@ -31,9 +31,9 @@ const I18N={
   prod:{},cat:{}
  },
  en:{
-  title:"Dafa | Women's Homewear",
+  title:"Sarah New Fashion | Women's Homewear",
   cd:()=>cdLbl("en","Winter sale ends in"),
-  notice:"Design draft: name, products and prices are placeholders",
+  notice:"Design draft: products and prices are placeholders",
   nCats:"Categories",nShop:"Products",nHow:"How to order",nAdmin:"Admin",
   heroSmall:"Women's homewear",heroH:"Home comfort<br>starts with what you wear",
   heroP:"Pajamas, nightgowns and robes in soft fabrics, made to feel warm and relaxed every day.",
@@ -43,7 +43,7 @@ const I18N={
   catsT:"Shop by category",shopT:"Products",shopP:"Sample products until the new collection arrives",
   howT:"How to order",s1h:"Choose",s1p:"Add what you like to the cart.",s2h:"Enter your details",s2p:"Name and address. Your order is prepared, ready to send.",
   s3h:"Send on WhatsApp",s3p:"We confirm with you and deliver to your door.",
-  foot:"Dafa · Women's homewear · design draft",footAdmin:"Admin (demo)",photos:"Photos from Pexels (free-to-use license)",
+  foot:"Sarah New Fashion · Women's homewear · design draft",footAdmin:"Admin (demo)",photos:"Photos from Pexels (free-to-use license)",
   cart:"Your cart",close:"Close",name:"Name",addr:"Full address",total:"Total",send:"Send order on WhatsApp",
   wish:"Wishlist",wishMore:"Keep shopping",tHome:"Home",tShop:"Shop",tWish:"Saved",tCart:"Cart",tStyle:"Style",nav:"Navigation",
   saved:n=>n+(n==1?" saved item":" saved items"),off:p=>p+"% off",left:n=>n+" left",
