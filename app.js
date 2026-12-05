@@ -19,10 +19,6 @@ const DEFAULTS = {
     {id:1002,name:"سلمى حسن",city:"طنطا",items:"بيجامة قطن سادة × 2",total:900,status:"تم التسليم",date:"2026-11-27"},
     {id:1001,name:"آية خالد",city:"أسيوط",items:"روب خفيف × 1",total:480,status:"ملغي",date:"2026-11-25"}
   ],
-  hw_special:[
-    {id:1,name:"ريم عادل",desc:"بيجامة بمقاس خاص ولون كحلي مع تطريز اسم",status:"جديد"},
-    {id:2,name:"ياسمين طارق",desc:"طقم مطابق للأم والبنت",status:"قيد المراجعة"}
-  ],
   hw_codes:[{id:1,code:"SARAH10",pct:10,on:true},{id:2,code:"WINTER20",pct:20,on:false}],
   hw_reviews:[
     {id:1,name:"منى",stars:5,text:"الخامة ناعمة جدا ودافية",shown:true},
@@ -34,11 +30,15 @@ const DEFAULTS = {
     {id:2,name:"سلمى",text:"شكرا، الطلب وصل",read:true}
   ],
   hw_subs:[{id:1,email:"mona@example.com"},{id:2,email:"heba@example.com"},{id:3,email:"nora@example.com"}],
-  hw_settings:{store:"Sarah New Fashion",whatsapp:"201011491837",fee:50},
+  hw_settings:{store_name:"Sarah New Fashion",store_name_ar:"سارة نيو فاشن",announcement_bar_text:"الشحن مجاني للطلبات فوق ١٠٠٠ ج.م",announcement_bar_text_en:"Free shipping on orders over EGP 1000",whatsapp_number:"201011491837",instapay_number:"",instagram_url:"",facebook_url:"",tiktok_url:"",flat_shipping_fee:50,free_shipping_threshold:1000},
   hw_countdown:{on:true,end:"",ar:"",en:""}
 };
+try{localStorage.removeItem("hw_special")}catch{}
 const load=k=>{try{let v=JSON.parse(localStorage.getItem(k));if(v==null)return structuredClone(DEFAULTS[k]);
-  if(k==="hw_settings"){if(!v.store||v.store==="دفا")v.store=DEFAULTS[k].store;if(!v.whatsapp)v.whatsapp=DEFAULTS[k].whatsapp}
+  if(k==="hw_settings"){const o=v;v={...DEFAULTS[k],...o};
+    if(o.whatsapp&&!o.whatsapp_number)v.whatsapp_number=o.whatsapp;if(o.fee!=null&&o.flat_shipping_fee==null)v.flat_shipping_fee=+o.fee;
+    ["store","whatsapp","fee"].forEach(x=>delete v[x]);
+    if(!v.store_name||v.store_name==="دفا")v.store_name=DEFAULTS[k].store_name;if(!v.store_name_ar)v.store_name_ar=DEFAULTS[k].store_name_ar}
   if(k==="hw_codes"&&Array.isArray(v))v.forEach(c=>{if(c.code==="DAFA10")c.code="SARAH10"});
   return v}catch{return structuredClone(DEFAULTS[k])}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
@@ -84,6 +84,27 @@ function reveal(){
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
   els.forEach(e=>io.observe(e));
 }
+const storeName=st=>LANG==="ar"?(st.store_name_ar||st.store_name):st.store_name;
+const num0=n=>Math.max(0,Number(n)||0);
+function shipFor(sub,st){return sub>=num0(st.free_shipping_threshold)?0:num0(st.flat_shipping_fee)}
+function renderAnn(st){
+  const el=document.getElementById("ann");if(!el)return;
+  const txt=LANG==="ar"?st.announcement_bar_text:(st.announcement_bar_text_en||"");
+  el.hidden=!txt;el.textContent=txt;
+}
+function renderSocial(st){
+  const el=document.getElementById("social");if(!el)return;
+  const L=[["instagram_url","Instagram"],["facebook_url","Facebook"],["tiktok_url","TikTok"]].filter(([k])=>/^https?:\/\//i.test(st[k]||""));
+  el.innerHTML=L.map(([k,n])=>`<a href="${esc(st[k])}" target="_blank" rel="noopener">${n}</a>`).join(" · ");el.hidden=!L.length;
+}
+let PAY="cod";
+function renderPay(){
+  const st=load("hw_settings"),box=document.getElementById("payBox");if(!box)return;
+  box.innerHTML=`<fieldset class="pay"><legend>${t("pay")}</legend>
+  <label class="chk"><input type="radio" name="pay" value="cod"${PAY==="cod"?" checked":""}> ${t("payCod")}</label>
+  <label class="chk"><input type="radio" name="pay" value="instapay"${PAY==="instapay"?" checked":""}> ${t("payInsta")}</label>
+  ${PAY==="instapay"?`<p class="payhelp">${t("instaHow",esc(st.instapay_number||t("notSet")),esc(st.whatsapp_number||t("notSet")))}</p>`:""}</fieldset>`;
+}
 let FILTER="all";
 const BEST=[2,3,5,7];
 function gridHTML(){
@@ -92,7 +113,8 @@ function gridHTML(){
 }
 function renderStore(){
   const st=load("hw_settings");
-  document.querySelectorAll("[data-store]").forEach(e=>e.textContent=st.store);
+  document.querySelectorAll("[data-store]").forEach(e=>e.textContent=storeName(st));
+  renderAnn(st);renderSocial(st);
   const cats=load("hw_cats");
   const cl=document.getElementById("catList");
   if(cl)cl.innerHTML=cats.map(c=>`<button type="button" class="cat" data-filter="${esc(c)}">${esc(catName(c))}</button>`).join("");
@@ -123,7 +145,11 @@ function bump(id,n){const e=document.getElementById(id);if(!e)return;const ch=e.
 function renderCart(){
   const c=cart(), list=document.getElementById("cartList"); if(!list)return;
   list.innerHTML=c.length?c.map((i,n)=>`<li><span>${esc(prodName(i))}</span><span>${egp(i.price)} <button data-rm="${n}">${t("del")}</button></span></li>`).join(""):`<li class="emp" style="display:block;border:0"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h2.8l2.5 11.5h10.4l2-8.2H6.1"/></svg>${t("cartEmpty")}</li>`;
-  document.getElementById("cartTotal").textContent=egp(c.reduce((s,i)=>s+i.price,0));
+  const st=load("hw_settings"),sub=c.reduce((s,i)=>s+i.price,0),ship=c.length?shipFor(sub,st):0,thr=num0(st.free_shipping_threshold);
+  document.getElementById("cartTotal").textContent=egp(sub+ship);
+  const sm=document.getElementById("cartSum");
+  if(sm)sm.innerHTML=c.length?`<div><span>${t("subtotal")}</span><span>${egp(sub)}</span></div><div><span>${t("ship")}</span><span>${ship?egp(ship):t("free")}</span></div>`+(ship&&thr>sub?`<p class="freehint">${t("freeHint",egp(thr-sub))}</p>`:""):"";
+  renderPay();
   bump("cartCount",c.length);bump("cartCount2",c.length);
 }
 function openPanel(id){
@@ -169,15 +195,17 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#sendOrder")){
     const c=cart(),name=document.getElementById("cName").value.trim(),addr=document.getElementById("cAddr").value.trim();
     if(!c.length||!name||!addr){alert(t("fill"));return}
-    const total=c.reduce((s,i)=>s+i.price,0), st=load("hw_settings");
+    const st=load("hw_settings"),sub=c.reduce((s,i)=>s+i.price,0),ship=shipFor(sub,st),total=sub+ship;
     const orders=load("hw_orders");
-    orders.unshift({id:Math.max(1000,...orders.map(o=>o.id))+1,name,city:addr,items:c.map(i=>i.name).join("، "),total,status:"قيد الانتظار",date:new Date().toISOString().slice(0,10)});
+    orders.unshift({id:Math.max(1000,...orders.map(o=>o.id))+1,name,city:addr,items:c.map(i=>i.name).join("، "),total,shipping:ship,pay:PAY,status:"قيد الانتظار",date:new Date().toISOString().slice(0,10)});
     save("hw_orders",orders);
-    const msg=`${t("msgNew")}\n${t("msgName")}: ${name}\n${t("msgAddr")}: ${addr}\n`+c.map(i=>`- ${prodName(i)} (${i.price} ${t("cur")})`).join("\n")+`\n${t("msgTotal")}: ${total} ${t("cur")}`;
+    const msg=`${t("msgNew")}\n${t("msgName")}: ${name}\n${t("msgAddr")}: ${addr}\n`+c.map(i=>`- ${prodName(i)} (${i.price} ${t("cur")})`).join("\n")+`\n${t("ship")}: ${ship?ship+" "+t("cur"):t("free")}\n${t("msgTotal")}: ${total} ${t("cur")}\n${t("msgPay")}: ${PAY==="instapay"?t("payInsta"):t("payCod")}`+(PAY==="instapay"?`\n${t("msgShot")}`:"");
     localStorage.setItem("hw_cart","[]");renderCart();
-    if(!st.whatsapp){alert(t("demoOrder")+"\n\n"+msg);return}
-    window.open(`https://wa.me/${st.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+    if(PAY==="instapay")alert(t("instaHowPlain",st.instapay_number||t("notSet"),st.whatsapp_number||t("notSet")));
+    if(!st.whatsapp_number){alert(t("demoOrder")+"\n\n"+msg);return}
+    window.open(`https://wa.me/${st.whatsapp_number}?text=${encodeURIComponent(msg)}`,"_blank");
   }
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePanels()});
+document.addEventListener("change",e=>{if(e.target.name==="pay"){PAY=e.target.value;renderPay()}});
 renderStore();renderCart();renderWish();countdown();reveal();

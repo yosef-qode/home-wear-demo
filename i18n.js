@@ -23,6 +23,11 @@ const I18N={
   fill:"اكتبي الاسم والعنوان وضيفي منتج للسلة",
   demoOrder:"نموذج مبدئي: الطلب اتسجل في لوحة التحكم، وهنا كان هيتبعت على واتساب المحل.",
   msgNew:"طلب جديد",msgName:"الاسم",msgAddr:"العنوان",msgTotal:"الإجمالي",cur:"ج.م",
+  subtotal:"المجموع",ship:"الشحن",free:"مجاني",freeHint:x=>"باقي "+x+" على الشحن المجاني",
+  pay:"طريقة الدفع",payCod:"الدفع عند الاستلام",payInsta:"إنستاباي",
+  instaHow:(ip,wa)=>"حوّلي المبلغ على إنستاباي رقم <b dir=\"ltr\">"+ip+"</b>، وبعدين ابعتي سكرين التحويل على واتساب رقم <b dir=\"ltr\">"+wa+"</b>.",
+  instaHowPlain:(ip,wa)=>"حوّلي المبلغ على إنستاباي رقم "+ip+" وابعتي سكرين التحويل على واتساب رقم "+wa,
+  notSet:"(يتحدد من الإعدادات)",msgPay:"طريقة الدفع",msgShot:"هبعت سكرين التحويل هنا.",
   panel:"الستايل والألوان",fab:"الستايل والألوان",styles:"الستايل",colors:"الألوان",
   devNote:"ده جزء من البرمجة بس: مفتاح تجريبي عشان نجرّب ونختار الشكل. الموقع النهائي هيبقى بستايل ولون واحد متثبتين، والعميلة مش هتشوف الزرار ده.",
   devTag:"للتجربة فقط",langBtn:"EN",langAria:"English",
@@ -52,6 +57,11 @@ const I18N={
   fill:"Enter your name and address and add a product to the cart",
   demoOrder:"Draft only: the order was saved in the admin panel. It would be sent to the shop's WhatsApp here.",
   msgNew:"New order",msgName:"Name",msgAddr:"Address",msgTotal:"Total",cur:"EGP",
+  subtotal:"Subtotal",ship:"Shipping",free:"Free",freeHint:x=>x+" more for free shipping",
+  pay:"Payment method",payCod:"Cash on delivery",payInsta:"InstaPay",
+  instaHow:(ip,wa)=>"Transfer the amount by InstaPay to <b dir=\"ltr\">"+ip+"</b>, then send the transfer screenshot on WhatsApp to <b dir=\"ltr\">"+wa+"</b>.",
+  instaHowPlain:(ip,wa)=>"Transfer the amount by InstaPay to "+ip+" and send the screenshot on WhatsApp to "+wa,
+  notSet:"(set in Settings)",msgPay:"Payment",msgShot:"I will send the transfer screenshot here.",
   panel:"Style and colors",fab:"Style and colors",styles:"Style",colors:"Colors",
   devNote:"This is a developer tool only: a demo switch for trying looks and choosing one. The final site will ship with one fixed style and color, and customers will not see this button.",
   devTag:"Preview only",langBtn:"عربي",langAria:"عربي",
@@ -64,7 +74,7 @@ const I18N={
 let LANG="ar";try{LANG=localStorage.getItem("hw_lang")||"ar"}catch{}
 if(!I18N[LANG]||window.HW_FORCE_AR)LANG="ar";
 const t=(k,...a)=>{const v=I18N[LANG][k];return typeof v==="function"?v(...a):v};
-const prodName=p=>(I18N[LANG].prod[p.id])||p.name;
+const prodName=p=>LANG==="en"?((I18N.en.prod[p.id])||p.name_en||p.name):p.name;
 const catName=c=>(I18N[LANG].cat[c])||c;
 function applyStatic(){
   const h=document.documentElement;h.lang=LANG;h.dir=LANG==="ar"?"rtl":"ltr";

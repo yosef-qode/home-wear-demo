@@ -8,12 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css?v=17">
-<script src="i18n.js?v=17"></script>
-<script src="themes.js?v=17"></script>
+<link rel="stylesheet" href="style.css?v=19">
+<script src="i18n.js?v=18"></script>
+<script src="themes.js?v=18"></script>
 </head>
 <body id="top">
 <div class="countdown" id="countdown"><span data-i="cd">عرض الشتا ينتهي بعد</span><span class="t"><b id="cdH">00</b><b id="cdM">00</b><b id="cdS">00</b></span></div>
+<div class="notice" id="ann" hidden></div>
 <div class="notice" data-i="notice">نموذج مبدئي للتصميم: المنتجات والأسعار مؤقتة</div>
 <header class="top"><div class="wrap bar">
   <a class="logo" href="#" data-store>Sarah New Fashion</a>
@@ -57,14 +58,16 @@
   </div>
 </div></section>
 
-<footer><div class="wrap"><span data-i="foot">Sarah New Fashion · ملابس بيتي حريمي · نموذج مبدئي</span><br><a href="admin.html" data-i="footAdmin">لوحة التحكم (تجريبية)</a><br><a href="credits.html" data-i="photos">الصور من Pexels (رخصة استخدام مجاني)</a></div></footer>
+<footer><div class="wrap"><span data-i="foot">Sarah New Fashion · ملابس بيتي حريمي · نموذج مبدئي</span><br><span id="social" hidden></span><br><a href="admin.html" data-i="footAdmin">لوحة التحكم (تجريبية)</a><br><a href="credits.html" data-i="photos">الصور من Pexels (رخصة استخدام مجاني)</a></div></footer>
 
 <div class="backdrop" id="backdrop"></div>
 <aside class="drawer" id="drawer" aria-label="السلة" data-ia="tCart">
   <div class="dhead"><h3 data-i="cart">سلتك</h3><button class="xbtn" id="closeCart" aria-label="إغلاق" data-ia="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <ul id="cartList"></ul>
+  <div class="csum" id="cartSum"></div>
   <div class="total"><span data-i="total">الإجمالي</span><span id="cartTotal"></span></div>
   <label><span data-i="name">الاسم</span><input id="cName" autocomplete="name"></label><label><span data-i="addr">العنوان بالتفصيل</span><input id="cAddr" autocomplete="street-address"></label>
+  <div id="payBox"></div>
   <button class="btn" id="sendOrder" style="margin-top:12px" data-i="send">ابعتي الطلب على واتساب</button>
 </aside>
 <section class="sheet" id="wishSheet" aria-label="المفضلة">
@@ -80,5 +83,5 @@
   <button class="tab" id="tabCart"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h2.8l2.5 11.5h10.4l2-8.2H6.1"/></svg><span data-i="tCart">السلة</span><span class="n" id="cartCount2" hidden>0</span></button>
   <button class="tab" id="tabStyle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="15" cy="14" r="1"/></svg><span data-i="tStyle">الستايل</span></button>
 </nav>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body></html>

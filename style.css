@@ -349,3 +349,14 @@ html[data-style=editorial] .fbtn,html[data-style=minimal] .fbtn{border-radius:2p
   .hact{gap:8px}
 }
 @media(max-width:800px){.stylefab{display:none}}
+
+/* checkout: shipping summary and payment method */
+.drawer{overflow-y:auto}
+.drawer ul{flex:none;min-height:60px;max-height:34vh}
+.csum div{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);padding:3px 0}
+.freehint{font-size:13px;color:var(--rd);margin:4px 0 0}
+.pay{border:1px solid var(--line);border-radius:var(--rs);margin:12px 0 0;padding:8px 12px 4px}
+.pay legend{font-size:14px;color:var(--muted);padding:0 6px}
+.pay .chk{margin-bottom:8px;font-size:15px}
+.payhelp{font-size:13px;line-height:1.7;background:var(--cream);border-radius:var(--rs);padding:8px 10px;margin:0 0 8px}
+#social a{color:inherit;text-decoration:underline}
