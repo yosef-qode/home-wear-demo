@@ -78,7 +78,7 @@ const V = {
     const s = load("hw_settings");
     return `<h1>${A("settings")}</h1><p class="lead">${A("leadSettings")}</p>
   <form data-settings>
-  ${panel(A("store"), `<div class="row2">${field(A("nameAr"), "store_name_ar", `dir="auto" value="${esc(s.store_name_ar)}" required`)}${field(A("nameEn"), "store_name", `dir="ltr" value="${esc(s.store_name)}" required`)}</div>
+  ${panel(A("store"), `<div class="row2">${field(A("storeNameAr"), "store_name_ar", `dir="auto" value="${esc(s.store_name_ar)}" required`)}${field(A("storeNameEn"), "store_name", `dir="ltr" value="${esc(s.store_name)}" required`)}</div>
   ${field(A("annAr"), "announcement_bar_text", `dir="auto" value="${esc(s.announcement_bar_text)}"`)}${field(A("annEn"), "announcement_bar_text_en", `dir="ltr" value="${esc(s.announcement_bar_text_en)}"`)}`)}
   ${panel(A("contact"), `<div class="row2">${field(A("whatsapp"), "whatsapp_number", `dir="ltr" value="${esc(s.whatsapp_number)}" inputmode="numeric"`)}${field(A("instapay"), "instapay_number", `dir="ltr" value="${esc(s.instapay_number)}"`)}</div>
   <p class="lead" style="margin-top:10px">${A("payNote")}</p>`)}
