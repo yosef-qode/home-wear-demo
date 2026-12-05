@@ -30,7 +30,7 @@ const DEFAULTS = {
     {id:2,name:"سلمى",text:"شكرا، الطلب وصل",read:true}
   ],
   hw_subs:[{id:1,email:"mona@example.com"},{id:2,email:"heba@example.com"},{id:3,email:"nora@example.com"}],
-  hw_settings:{store_name:"Sarah New Fashion",store_name_ar:"سارة نيو فاشن",announcement_bar_text:"الشحن مجاني للطلبات فوق ١٠٠٠ ج.م",announcement_bar_text_en:"Free shipping on orders over EGP 1000",whatsapp_number:"201011491837",instapay_number:"",instagram_url:"",facebook_url:"",tiktok_url:"",flat_shipping_fee:50,free_shipping_threshold:1000},
+  hw_settings:{store_name:"Sarah New Fashion",store_name_ar:"سارة نيو فاشون",announcement_bar_text:"الشحن مجاني للطلبات فوق ١٠٠٠ ج.م",announcement_bar_text_en:"Free shipping on orders over EGP 1000",whatsapp_number:"201011491837",instapay_number:"",instagram_url:"",facebook_url:"",tiktok_url:"",flat_shipping_fee:50,free_shipping_threshold:1000},
   hw_countdown:{on:true,end:"",ar:"",en:""}
 };
 try{localStorage.removeItem("hw_special")}catch{}
@@ -38,7 +38,7 @@ const load=k=>{try{let v=JSON.parse(localStorage.getItem(k));if(v==null)return s
   if(k==="hw_settings"){const o=v;v={...DEFAULTS[k],...o};
     if(o.whatsapp&&!o.whatsapp_number)v.whatsapp_number=o.whatsapp;if(o.fee!=null&&o.flat_shipping_fee==null)v.flat_shipping_fee=+o.fee;
     ["store","whatsapp","fee"].forEach(x=>delete v[x]);
-    if(!v.store_name||v.store_name==="دفا")v.store_name=DEFAULTS[k].store_name;if(!v.store_name_ar)v.store_name_ar=DEFAULTS[k].store_name_ar}
+    if(!v.store_name||v.store_name==="دفا")v.store_name=DEFAULTS[k].store_name;if(!v.store_name_ar||v.store_name_ar==="سارة نيو فاشن")v.store_name_ar=DEFAULTS[k].store_name_ar;try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
   if(k==="hw_codes"&&Array.isArray(v))v.forEach(c=>{if(c.code==="DAFA10")c.code="SARAH10"});
   return v}catch{return structuredClone(DEFAULTS[k])}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
