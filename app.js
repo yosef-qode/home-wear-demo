@@ -87,11 +87,20 @@ function reveal(){
 const storeName=st=>LANG==="ar"?(st.store_name_ar||st.store_name):st.store_name;
 const num0=n=>Math.max(0,Number(n)||0);
 function shipFor(sub,st){return sub>=num0(st.free_shipping_threshold)?0:num0(st.flat_shipping_fee)}
+const annKey=st=>"hw_ann_closed:"+(st.announcement_bar_text||"")+"|"+(st.announcement_bar_text_en||"");
 function renderAnn(st){
   const el=document.getElementById("ann");if(!el)return;
   const txt=LANG==="ar"?st.announcement_bar_text:(st.announcement_bar_text_en||"");
-  el.hidden=!txt;el.textContent=txt;
+  let closed=false;try{closed=localStorage.getItem(annKey(st))==="1"}catch{}
+  el.hidden=!txt||closed;
+  el.innerHTML=`<span></span><button type="button" class="annx" id="annClose" aria-label="${t("close")}"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+  el.firstChild.textContent=txt;
 }
+document.addEventListener("click",e=>{
+  if(!e.target.closest("#annClose"))return;
+  try{localStorage.setItem(annKey(load("hw_settings")),"1")}catch{}
+  document.getElementById("ann").hidden=true;
+});
 function renderSocial(st){
   const el=document.getElementById("social");if(!el)return;
   const L=[["instagram_url","Instagram"],["facebook_url","Facebook"],["tiktok_url","TikTok"]].filter(([k])=>/^https?:\/\//i.test(st[k]||""));

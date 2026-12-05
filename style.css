@@ -360,3 +360,9 @@ html[data-style=editorial] .fbtn,html[data-style=minimal] .fbtn{border-radius:2p
 .pay .chk{margin-bottom:8px;font-size:15px}
 .payhelp{font-size:13px;line-height:1.7;background:var(--cream);border-radius:var(--rs);padding:8px 10px;margin:0 0 8px}
 #social a{color:inherit;text-decoration:underline}
+
+/* dismissible announcement bar */
+#ann{position:relative;padding-inline:40px}
+#ann[hidden]{display:none}
+.annx{position:absolute;inset-block:0;inset-inline-end:6px;width:32px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.annx svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
