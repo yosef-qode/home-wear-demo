@@ -140,6 +140,8 @@ td button{border:0;background:none;color:var(--rd)}
   .sbk:not([hidden]){display:block}
   .side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(280px,82vw);height:auto;z-index:40;border-left:0;border-inline-end:1px solid var(--line);transform:translateX(100%);transition:transform .25s;box-shadow:0 0 30px rgba(0,0,0,.15)}
   .sopen .side{transform:none}
+  html[dir=ltr] .side{transform:translateX(-100%)}
+  html[dir=ltr] .sopen .side{transform:none}
   .side button,.side a{font-size:16px;padding:11px 12px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .main{padding:16px}.main .panel{padding:16px}.main .panel .grid2{grid-template-columns:1fr}

@@ -73,12 +73,14 @@ const I18N={
 };
 let LANG="ar";try{LANG=localStorage.getItem("hw_lang")||"ar"}catch{}
 if(!I18N[LANG]||window.HW_FORCE_AR)LANG="ar";
-const t=(k,...a)=>{const v=I18N[LANG][k];return typeof v==="function"?v(...a):v};
+const t=(k,...a)=>{let v=I18N[LANG][k];
+  if(v===undefined&&k.indexOf(".")>-1)v=k.split(".").reduce((o,p)=>(o==null?o:o[p]),I18N[LANG]);
+  return typeof v==="function"?v(...a):v};
 const prodName=p=>LANG==="en"?((I18N.en.prod[p.id])||p.name_en||p.name):p.name;
 const catName=c=>(I18N[LANG].cat[c])||c;
 function applyStatic(){
   const h=document.documentElement;h.lang=LANG;h.dir=LANG==="ar"?"rtl":"ltr";
-  document.title=t("title");
+  document.title=t((document.body&&document.body.dataset.title)||"title");
   document.querySelectorAll("[data-i]").forEach(e=>{e.innerHTML=t(e.dataset.i)});
   document.querySelectorAll("[data-ia]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.ia)));
   document.querySelectorAll("[data-ialt]").forEach(e=>e.setAttribute("alt",t(e.dataset.ialt)));
@@ -86,8 +88,9 @@ function applyStatic(){
 function setLang(l){
   LANG=I18N[l]?l:"ar";try{localStorage.setItem("hw_lang",LANG)}catch{}
   applyStatic();
-  if(typeof renderStore==="function"){renderStore();renderCart();renderWish()}
-  if(typeof buildPanel==="function")buildPanel();
+  if(typeof renderStore==="function"&&document.getElementById("rail-1")){try{renderStore();renderCart();renderWish()}catch(e){}}
+  if(typeof buildPanel==="function"&&document.getElementById("fab")){try{buildPanel()}catch(e){}}
+  if(typeof window.hwRerender==="function"){try{window.hwRerender()}catch(e){}}
 }
 document.addEventListener("click",e=>{if(e.target.closest("#langBtn"))setLang(LANG==="ar"?"en":"ar")});
 document.addEventListener("DOMContentLoaded",applyStatic);
