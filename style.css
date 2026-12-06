@@ -115,7 +115,6 @@ td button{border:0;background:none;color:var(--rd)}
 .stat b{font-size:26px;line-height:1.3}
 .stat span{color:var(--muted);font-size:14px}
 .warn{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-.warn a{text-decoration:underline;color:var(--rh);background:none;border:0;font:inherit;cursor:pointer}
 .main .panel .grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .main select{padding:6px 8px;border:1px solid var(--line);border-radius:var(--rs);font:inherit;background:var(--cream)}
 .pill{display:inline-block;border-radius:var(--pill);padding:0 10px;font-size:13px;background:var(--blush);color:var(--cocoa)}
@@ -155,8 +154,8 @@ td button{border:0;background:none;color:var(--rd)}
   .tbl td select,.tbl td input{width:auto;max-width:60%}
   .row2{grid-template-columns:1fr}
 }
-.linkbtn{background:none;border:0;color:var(--rd);text-decoration:underline;font:inherit;cursor:pointer}
-.linkbtn:hover,.linkbtn:focus-visible,.linkbtn:active{color:var(--rh)}
+.linkbtn{background:none;border:0;color:var(--rh);text-decoration:underline;font:inherit;cursor:pointer}
+.linkbtn:hover,.linkbtn:focus-visible,.linkbtn:active{color:var(--cocoa)}
 
 /* ===== v7: header, icons, countdown ===== */
 .countdown{background:var(--cocoa);color:var(--cream);text-align:center;font-size:14px;padding:6px 12px;display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}
@@ -370,5 +369,5 @@ html[data-style=editorial] .fbtn,html[data-style=minimal] .fbtn{border-radius:2p
 .annx{position:absolute;inset-block:0;inset-inline-end:6px;width:32px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:inherit;cursor:pointer;padding:0}
 .annx svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
-/* keyboard focus ring in the palette */
-:focus-visible{outline:2px solid var(--rd);outline-offset:2px}
+/* keyboard focus ring: ink colour, sits just outside the control on the page background */
+:focus-visible{outline:2px solid var(--cocoa);outline-offset:2px}
