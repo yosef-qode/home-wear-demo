@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css?v=26">
-<script src="i18n.js?v=26"></script>
-<script src="themes.js?v=26"></script>
+<link rel="stylesheet" href="style.css?v=27">
+<script src="i18n.js?v=27"></script>
+<script src="themes.js?v=27"></script>
 </head>
 <body id="top">
 <div class="countdown" id="countdown"><span data-i="cd">عرض الشتا ينتهي بعد</span><span class="t"><b id="cdH">00</b><b id="cdM">00</b><b id="cdS">00</b></span></div>
@@ -19,7 +19,7 @@
 <header class="top"><div class="wrap bar">
   <a class="logo" href="#" data-store>Sarah New Fashion</a>
   <nav class="links"><a href="#cats" data-i="nCats">التصنيفات</a><a href="#shop" data-i="nShop">المنتجات</a><a href="#how" data-i="nHow">طريقة الطلب</a><a href="admin.html" data-i="nAdmin">لوحة التحكم</a></nav>
-  <div class="hact"><a class="ibtn wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-label="واتساب" data-ia="wa" hidden><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.4z"/><path d="M9.2 8.6c0 3.3 2.9 6.2 6.2 6.2l1.1-1.5-2.1-1-.9.9c-.9-.4-1.9-1.4-2.3-2.3l.9-.9-1-2.1z"/></svg></a><button class="ibtn lang" id="langBtn" aria-label="English" data-ia="langAria"><span data-i="langBtn">EN</span></button><button class="ibtn" id="openWish" aria-label="المفضلة" data-ia="wish"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z"/></svg><span class="n" id="wishCount" hidden>0</span></button><button class="ibtn" id="openCart" aria-label="السلة" data-ia="tCart"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h2.8l2.5 11.5h10.4l2-8.2H6.1"/></svg><span class="n" id="cartCount" hidden>0</span></button></div>
+  <div class="hact"><button class="ibtn lang" id="langBtn" aria-label="English" data-ia="langAria"><span data-i="langBtn">EN</span></button><button class="ibtn" id="openWish" aria-label="المفضلة" data-ia="wish"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z"/></svg><span class="n" id="wishCount" hidden>0</span></button><button class="ibtn" id="openCart" aria-label="السلة" data-ia="tCart"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h2.8l2.5 11.5h10.4l2-8.2H6.1"/></svg><span class="n" id="cartCount" hidden>0</span></button></div>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -76,6 +76,7 @@
   <ul id="wishList"></ul>
   <div class="foot"><a class="btn" href="#shop" id="wishShop" data-i="wishMore">كملي تسوّق</a></div>
 </section>
+<a class="wafab" id="waBtn" href="#" target="_blank" rel="noopener" aria-label="واتساب" data-ia="wa" hidden><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.4z"/><path d="M9.2 8.6c0 3.3 2.9 6.2 6.2 6.2l1.1-1.5-2.1-1-.9.9c-.9-.4-1.9-1.4-2.3-2.3l.9-.9-1-2.1z"/></svg></a>
 <nav class="tabbar" id="tabbar" aria-label="التنقل" data-ia="nav">
   <a class="tab on" href="#top" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg><span data-i="tHome">الرئيسية</span></a>
   <a class="tab" href="#shop" data-tab="shop"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><span data-i="tShop">المنتجات</span></a>
@@ -83,5 +84,5 @@
   <button class="tab" id="tabCart"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h2.8l2.5 11.5h10.4l2-8.2H6.1"/></svg><span data-i="tCart">السلة</span><span class="n" id="cartCount2" hidden>0</span></button>
   <button class="tab" id="tabStyle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="15" cy="14" r="1"/></svg><span data-i="tStyle">الستايل</span></button>
 </nav>
-<script src="app.js?v=26"></script>
+<script src="app.js?v=27"></script>
 </body></html>
