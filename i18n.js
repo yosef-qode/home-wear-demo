@@ -30,7 +30,7 @@ const I18N={
   notSet:"(يتحدد من الإعدادات)",msgPay:"طريقة الدفع",msgShot:"هبعت سكرين التحويل هنا.",
   panel:"الستايل والألوان",fab:"الستايل والألوان",styles:"الستايل",colors:"الألوان",
   devNote:"ده جزء من البرمجة بس: مفتاح تجريبي عشان نجرّب ونختار الشكل. الموقع النهائي هيبقى بستايل ولون واحد متثبتين، والعميلة مش هتشوف الزرار ده.",
-  devTag:"للتجربة فقط",langBtn:"EN",langAria:"English",
+  devTag:"للتجربة فقط",langBtn:"EN",langAria:"English",wa:"تواصلي معنا على واتساب (يفتح في نافذة جديدة)",waMsg:"أهلاً، عندي سؤال عن المنتجات",
   st:{soft:["ناعم","دائري وهادي"],editorial:["مجلة","خطوط رفيعة وزوايا حادة"],bold:["جريء","حدود سميكة وظل"],glass:["زجاجي","شفاف وضبابي"],minimal:["بسيط","مساحات واسعة"]},
   th:{peach:["خوخي حيوي","الأساسي"],light:["خوخي فاتح","أفتح"],deep:["خوخي غامق","أعمق"],coral:["مرجاني","أحمر أكتر"],terracotta:["تيراكوتا","ترابي"],apricot:["مشمشي","أصفر أكتر"],salmon:["سلمون","وردي أكتر"]},
   prod:{},cat:{}
@@ -64,7 +64,7 @@ const I18N={
   notSet:"(set in Settings)",msgPay:"Payment",msgShot:"I will send the transfer screenshot here.",
   panel:"Style and colors",fab:"Style and colors",styles:"Style",colors:"Colors",
   devNote:"This is a developer tool only: a demo switch for trying looks and choosing one. The final site will ship with one fixed style and color, and customers will not see this button.",
-  devTag:"Preview only",langBtn:"عربي",langAria:"عربي",
+  devTag:"Preview only",langBtn:"عربي",langAria:"عربي",wa:"Chat with us on WhatsApp (opens in a new tab)",waMsg:"Hi, I have a question about your products.",
   st:{soft:["Soft","Round and calm"],editorial:["Editorial","Thin lines, sharp corners"],bold:["Bold","Thick borders and shadow"],glass:["Glass","Translucent and blurred"],minimal:["Minimal","Lots of space"]},
   th:{peach:["Vivid peach","Main"],light:["Light peach","Lighter"],deep:["Deep peach","Deeper"],coral:["Coral","More red"],terracotta:["Terracotta","Earthy"],apricot:["Apricot","More yellow"],salmon:["Salmon","Pinker"]},
   prod:{1:"Plain cotton pajamas",2:"Satin pajamas",3:"Soft bathrobe",4:"Cotton nightgown",5:"Fleece homewear set",6:"Light robe",7:"Lace nightgown",8:"Homewear shorts set"},
@@ -84,6 +84,7 @@ function applyStatic(){
   document.querySelectorAll("[data-i]").forEach(e=>{e.innerHTML=t(e.dataset.i)});
   document.querySelectorAll("[data-ia]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.ia)));
   document.querySelectorAll("[data-ialt]").forEach(e=>e.setAttribute("alt",t(e.dataset.ialt)));
+  if(typeof renderWa==="function"){try{renderWa(load("hw_settings"))}catch(e){}}
 }
 function setLang(l){
   LANG=I18N[l]?l:"ar";try{localStorage.setItem("hw_lang",LANG)}catch{}

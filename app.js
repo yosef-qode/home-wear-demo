@@ -106,6 +106,11 @@ function renderSocial(st){
   const L=[["instagram_url","Instagram"],["facebook_url","Facebook"],["tiktok_url","TikTok"]].filter(([k])=>/^https?:\/\//i.test(st[k]||""));
   el.innerHTML=L.map(([k,n])=>`<a href="${esc(st[k])}" target="_blank" rel="noopener">${n}</a>`).join(" · ");el.hidden=!L.length;
 }
+function renderWa(st){
+  const el=document.getElementById("waBtn");if(!el)return;
+  const n=String(st.whatsapp_number||"").replace(/\D/g,"");
+  el.hidden=!n;if(n)el.href=`https://wa.me/${n}?text=${encodeURIComponent(t("waMsg"))}`;
+}
 let PAY="cod";
 function renderPay(){
   const st=load("hw_settings"),box=document.getElementById("payBox");if(!box)return;
@@ -124,6 +129,7 @@ function renderStore(){
   const st=load("hw_settings");
   document.querySelectorAll("[data-store]").forEach(e=>e.textContent=storeName(st));
   renderAnn(st);renderSocial(st);
+  renderWa(st);
   const cats=load("hw_cats");
   const cl=document.getElementById("catList");
   if(cl)cl.innerHTML=cats.map(c=>`<button type="button" class="cat" data-filter="${esc(c)}">${esc(catName(c))}</button>`).join("");
