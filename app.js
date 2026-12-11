@@ -1,4 +1,7 @@
 // نموذج مبدئي: كل البيانات محفوظة في المتصفح فقط (localStorage)، من غير سيرفر.
+// HW_API: رابط الـWorker بعد النشر (مثال https://sarah-store.xxx.workers.dev).
+// سايبه فاضي = الموقع يشتغل بالنصوص الافتراضية زي دلوقتي، من غير أي طلب شبكة.
+const HW_API="";
 const DEFAULTS = {
   hw_products:[
     {id:1,name:"بيجامة قطن سادة",cat:"بيجامات",price:450,size:"S-XL",stock:12},
@@ -55,7 +58,7 @@ const setWish=w=>localStorage.setItem("hw_wish",JSON.stringify(w));
 function cardHTML(p,i){
   const out=p.stock===0,w=wish().includes(p.id),pct=SALE[p.id];
   return `<article class="card rv" style="--d:${(i%4)*.07}s"><div class="ph"><div class="pic">${(p.img||IMG[p.id])?`<img src="${esc(p.img||IMG[p.id])}" alt="${esc(prodName(p))}" loading="lazy" decoding="async">`:""}</div>
-  ${pct&&!out?`<span class="badge-off">${t("off",pct)}</span>`:(p.stock>0&&p.stock<=3?`<span class="badge-low">${t("left",p.stock)}</span>`:"")}
+  ${pct&&!out?`<span class="badge-off">${fmt(t("off"),{p:pct})}</span>`:(p.stock>0&&p.stock<=3?`<span class="badge-low">${fmt(t("left"),{n:p.stock})}</span>`:"")}
   <button class="heart" data-wish="${p.id}" aria-pressed="${w}" aria-label="${t("addFav")}">${ICON.heart}</button>
   ${out?`<div class="ribbon">${t("na")}</div>`:`<button class="quick" data-add="${p.id}" aria-label="${t("addCart")}">${ICON.plus}</button>`}</div>
   <div class="info"><div class="cat-name">${esc(catName(p.cat))} · ${esc(p.size||"")}</div><h3>${esc(prodName(p))}</h3>
@@ -90,6 +93,7 @@ function shipFor(sub,st){return sub>=num0(st.free_shipping_threshold)?0:num0(st.
 const annKey=st=>"hw_ann_closed:"+(st.announcement_bar_text||"")+"|"+(st.announcement_bar_text_en||"");
 function renderAnn(st){
   const el=document.getElementById("ann");if(!el)return;
+  if(st.announcement_on===0){el.hidden=true;return}
   const txt=LANG==="ar"?st.announcement_bar_text:(st.announcement_bar_text_en||"");
   let closed=false;try{closed=localStorage.getItem(annKey(st))==="1"}catch{}
   el.hidden=!txt||closed;
@@ -117,7 +121,7 @@ function renderPay(){
   box.innerHTML=`<fieldset class="pay"><legend>${t("pay")}</legend>
   <label class="chk"><input type="radio" name="pay" value="cod"${PAY==="cod"?" checked":""}> ${t("payCod")}</label>
   <label class="chk"><input type="radio" name="pay" value="instapay"${PAY==="instapay"?" checked":""}> ${t("payInsta")}</label>
-  ${PAY==="instapay"?`<p class="payhelp">${t("instaHow",esc(st.instapay_number||t("notSet")),esc(st.whatsapp_number||t("notSet")))}</p>`:""}</fieldset>`;
+  ${PAY==="instapay"?`<p class="payhelp">${fmt(t("instaHow"),{ip:esc(st.instapay_number||t("notSet")),wa:esc(st.whatsapp_number||t("notSet"))})}</p>`:""}</fieldset>`;
 }
 let FILTER="all";
 const BEST=[2,3,5,7];
@@ -163,7 +167,7 @@ function renderCart(){
   const st=load("hw_settings"),sub=c.reduce((s,i)=>s+i.price,0),ship=c.length?shipFor(sub,st):0,thr=num0(st.free_shipping_threshold);
   document.getElementById("cartTotal").textContent=egp(sub+ship);
   const sm=document.getElementById("cartSum");
-  if(sm)sm.innerHTML=c.length?`<div><span>${t("subtotal")}</span><span>${egp(sub)}</span></div><div><span>${t("ship")}</span><span>${ship?egp(ship):t("free")}</span></div>`+(ship&&thr>sub?`<p class="freehint">${t("freeHint",egp(thr-sub))}</p>`:""):"";
+  if(sm)sm.innerHTML=c.length?`<div><span>${t("subtotal")}</span><span>${egp(sub)}</span></div><div><span>${t("ship")}</span><span>${ship?egp(ship):t("free")}</span></div>`+(ship&&thr>sub&&st.free_shipping_line_on!==0?`<p class="freehint">${fmt(t("freeHint"),{x:egp(thr-sub)})}</p>`:""):"";
   renderPay();
   bump("cartCount",c.length);bump("cartCount2",c.length);
 }
@@ -187,12 +191,13 @@ function countdown(){
     end=+localStorage.getItem("hw_sale_end")||0;
     if(end<Date.now()){end=Date.now()+(36*3600+25*60)*1000;localStorage.setItem("hw_sale_end",end)}
   }
+  if(window.__cdTimer)clearInterval(window.__cdTimer);
   const p=n=>String(n).padStart(2,"0");
   const tick=()=>{let s=Math.max(0,Math.floor((end-Date.now())/1000));
     const h=Math.floor(s/3600);
     document.getElementById("cdH").textContent=p(h);document.getElementById("cdM").textContent=p(Math.floor(s%3600/60));document.getElementById("cdS").textContent=p(s%60);
     if(s===0&&!cfg.end){localStorage.removeItem("hw_sale_end")}};
-  tick();setInterval(tick,1000);
+  tick();window.__cdTimer=setInterval(tick,1000);
 }
 document.addEventListener("click",e=>{
   const fl=e.target.closest("[data-filter]");
@@ -216,7 +221,7 @@ document.addEventListener("click",e=>{
     save("hw_orders",orders);
     const msg=`${t("msgNew")}\n${t("msgName")}: ${name}\n${t("msgAddr")}: ${addr}\n`+c.map(i=>`- ${prodName(i)} (${i.price} ${t("cur")})`).join("\n")+`\n${t("ship")}: ${ship?ship+" "+t("cur"):t("free")}\n${t("msgTotal")}: ${total} ${t("cur")}\n${t("msgPay")}: ${PAY==="instapay"?t("payInsta"):t("payCod")}`+(PAY==="instapay"?`\n${t("msgShot")}`:"");
     localStorage.setItem("hw_cart","[]");renderCart();
-    if(PAY==="instapay")alert(t("instaHowPlain",st.instapay_number||t("notSet"),st.whatsapp_number||t("notSet")));
+    if(PAY==="instapay")alert(fmt(t("instaHowPlain"),{ip:st.instapay_number||t("notSet"),wa:st.whatsapp_number||t("notSet")}));
     if(!st.whatsapp_number){alert(t("demoOrder")+"\n\n"+msg);return}
     window.open(`https://wa.me/${st.whatsapp_number}?text=${encodeURIComponent(msg)}`,"_blank");
   }
@@ -224,3 +229,21 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePanels()});
 document.addEventListener("change",e=>{if(e.target.name==="pay"){PAY=e.target.value;renderPay()}});
 renderStore();renderCart();renderWish();countdown();reveal();
+
+// مزامنة نصوص الموقع والإعدادات من لوحة التحكم (GET /api/settings عام، من غير تسجيل دخول).
+// لو HW_API فاضي أو السيرفر مش رادّ، الموقع يفضل بالنصوص الافتراضية اللي في i18n.js.
+async function hwSync(){
+  if(!HW_API)return;
+  try{
+    const r=await fetch(HW_API.replace(/\/+$/,"")+"/api/settings",{cache:"no-store"});
+    if(!r.ok)return;
+    const d=await r.json();
+    if(!d||!d.store)return;
+    save("hw_settings",{...load("hw_settings"),...d.store});
+    if(d.countdown)save("hw_countdown",{on:!!d.countdown.on,end:d.countdown.end||"",ar:d.countdown.ar||"",en:d.countdown.en||""});
+    if(d.texts){save("hw_texts",d.texts);
+      for(const l of ["ar","en"])if(d.texts[l])for(const[k,v]of Object.entries(d.texts[l]))if(typeof v==="string"&&k in I18N[l])I18N[l][k]=v}
+    applyStatic();renderStore();renderCart();renderWish();countdown();
+  }catch(e){}
+}
+hwSync();

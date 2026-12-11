@@ -17,16 +17,16 @@ const I18N={
   foot:"Sarah New Fashion · ملابس بيتي حريمي · نموذج مبدئي",footAdmin:"لوحة التحكم (تجريبية)",photos:"الصور من Pexels (رخصة استخدام مجاني)",
   cart:"سلتك",close:"إغلاق",name:"الاسم",addr:"العنوان بالتفصيل",total:"الإجمالي",send:"ابعتي الطلب على واتساب",
   wish:"المفضلة",wishMore:"كملي تسوّق",tHome:"الرئيسية",tShop:"المنتجات",tWish:"المفضلة",tCart:"السلة",tStyle:"الستايل",nav:"التنقل",
-  saved:n=>n+" منتج محفوظ",off:p=>"خصم "+p+"%",left:n=>"باقي "+n,
+  saved:n=>n+" منتج محفوظ",off:"خصم {p}%",left:"باقي {n}",
   addFav:"أضيفي للمفضلة",addCart:"أضيفي للسلة",na:"غير متاح",all:"عرض الكل",less:"عرض أقل",best:"الأكثر مبيعاً",allProds:"كل المنتجات",filterAll:"الكل",
   toCart:"للسلة",del:"حذف",wishEmpty:"لسه ما حفظتيش حاجة. دوسي على القلب في أي منتج.",cartEmpty:"السلة فاضية",
   fill:"اكتبي الاسم والعنوان وضيفي منتج للسلة",
   demoOrder:"نموذج مبدئي: الطلب اتسجل في لوحة التحكم، وهنا كان هيتبعت على واتساب المحل.",
   msgNew:"طلب جديد",msgName:"الاسم",msgAddr:"العنوان",msgTotal:"الإجمالي",cur:"ج.م",
-  subtotal:"المجموع",ship:"الشحن",free:"مجاني",freeHint:x=>"باقي "+x+" على الشحن المجاني",
+  subtotal:"المجموع",ship:"الشحن",free:"مجاني",freeHint:"باقي {x} على الشحن المجاني",
   pay:"طريقة الدفع",payCod:"الدفع عند الاستلام",payInsta:"إنستاباي",
-  instaHow:(ip,wa)=>"حوّلي المبلغ على إنستاباي رقم <b dir=\"ltr\">"+ip+"</b>، وبعدين ابعتي سكرين التحويل على واتساب رقم <b dir=\"ltr\">"+wa+"</b>.",
-  instaHowPlain:(ip,wa)=>"حوّلي المبلغ على إنستاباي رقم "+ip+" وابعتي سكرين التحويل على واتساب رقم "+wa,
+  instaHow:"حوّلي المبلغ على إنستاباي رقم <b dir=\"ltr\">{ip}</b>، وبعدين ابعتي سكرين التحويل على واتساب رقم <b dir=\"ltr\">{wa}</b>.",
+  instaHowPlain:"حوّلي المبلغ على إنستاباي رقم {ip} وابعتي سكرين التحويل على واتساب رقم {wa}",
   notSet:"(يتحدد من الإعدادات)",msgPay:"طريقة الدفع",msgShot:"هبعت سكرين التحويل هنا.",
   panel:"الستايل والألوان",fab:"الستايل والألوان",styles:"الستايل",colors:"الألوان",
   devNote:"ده جزء من البرمجة بس: مفتاح تجريبي عشان نجرّب ونختار الشكل. الموقع النهائي هيبقى بستايل ولون واحد متثبتين، والعميلة مش هتشوف الزرار ده.",
@@ -51,16 +51,16 @@ const I18N={
   foot:"Sarah New Fashion · Women's homewear · design draft",footAdmin:"Admin (demo)",photos:"Photos from Pexels (free-to-use license)",
   cart:"Your cart",close:"Close",name:"Name",addr:"Full address",total:"Total",send:"Send order on WhatsApp",
   wish:"Wishlist",wishMore:"Keep shopping",tHome:"Home",tShop:"Shop",tWish:"Saved",tCart:"Cart",tStyle:"Style",nav:"Navigation",
-  saved:n=>n+(n==1?" saved item":" saved items"),off:p=>p+"% off",left:n=>n+" left",
+  saved:n=>n+(n==1?" saved item":" saved items"),off:"{p}% off",left:"{n} left",
   addFav:"Save to wishlist",addCart:"Add to cart",na:"Unavailable",all:"View all",less:"Show less",best:"Best sellers",allProds:"All products",filterAll:"All",
   toCart:"Add",del:"Remove",wishEmpty:"Nothing saved yet. Tap the heart on any product.",cartEmpty:"Your cart is empty",
   fill:"Enter your name and address and add a product to the cart",
   demoOrder:"Draft only: the order was saved in the admin panel. It would be sent to the shop's WhatsApp here.",
   msgNew:"New order",msgName:"Name",msgAddr:"Address",msgTotal:"Total",cur:"EGP",
-  subtotal:"Subtotal",ship:"Shipping",free:"Free",freeHint:x=>x+" more for free shipping",
+  subtotal:"Subtotal",ship:"Shipping",free:"Free",freeHint:"{x} more for free shipping",
   pay:"Payment method",payCod:"Cash on delivery",payInsta:"InstaPay",
-  instaHow:(ip,wa)=>"Transfer the amount by InstaPay to <b dir=\"ltr\">"+ip+"</b>, then send the transfer screenshot on WhatsApp to <b dir=\"ltr\">"+wa+"</b>.",
-  instaHowPlain:(ip,wa)=>"Transfer the amount by InstaPay to "+ip+" and send the screenshot on WhatsApp to "+wa,
+  instaHow:"Transfer the amount by InstaPay to <b dir=\"ltr\">{ip}</b>, then send the transfer screenshot on WhatsApp to <b dir=\"ltr\">{wa}</b>.",
+  instaHowPlain:"Transfer the amount by InstaPay to {ip} and send the screenshot on WhatsApp to {wa}",
   notSet:"(set in Settings)",msgPay:"Payment",msgShot:"I will send the transfer screenshot here.",
   panel:"Style and colors",fab:"Style and colors",styles:"Style",colors:"Colors",
   devNote:"This is a developer tool only: a demo switch for trying looks and choosing one. The final site will ship with one fixed style and color, and customers will not see this button.",
@@ -71,6 +71,10 @@ const I18N={
   cat:{"بيجامات":"Pajamas","قمصان نوم":"Nightgowns","أرواب":"Robes","هوم وير":"Homewear"}
  }
 };
+// نصوص الموقع القادمة من لوحة التحكم (تُحفظ في hw_texts): تتغلب على القيم الافتراضية هنا.
+try{const tx=JSON.parse(localStorage.getItem("hw_texts")||"null");if(tx)for(const l of ["ar","en"])if(tx[l])for(const[k,v]of Object.entries(tx[l]))if(typeof v==="string"&&k in I18N[l])I18N[l][k]=v}catch{}
+// قوالب فيها {n} أو {p} أو {x} أو {ip} أو {wa}
+const fmt=(s,o)=>String(s==null?"":s).replace(/\{(\w+)\}/g,(m,k)=>(k in o?o[k]:m));
 let LANG="ar";try{LANG=localStorage.getItem("hw_lang")||"ar"}catch{}
 if(!I18N[LANG]||window.HW_FORCE_AR)LANG="ar";
 const t=(k,...a)=>{let v=I18N[LANG][k];
